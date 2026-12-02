@@ -7,12 +7,20 @@ declare global {
   var _postgresPool: Pool | undefined;
 }
 
+const getConnectionString = () =>
+  process.env.DATABASE_URL ||
+  process.env.POSTGRES_URL ||
+  process.env.DATABASE_URL_UNPOOLED ||
+  process.env.STORAGE_DATABASE_URL ||
+  process.env.STORAGE_URL ||
+  '';
+
 export const isDatabaseConfigured = () =>
-  Boolean(process.env.DATABASE_URL || process.env.SQL_HOST);
+  Boolean(getConnectionString() || process.env.SQL_HOST);
 
 export const createPool = () => {
   if (!global._postgresPool) {
-    const connectionString = process.env.DATABASE_URL;
+    const connectionString = getConnectionString();
     global._postgresPool = connectionString
       ? new Pool({
           connectionString,
