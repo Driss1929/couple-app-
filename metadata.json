@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Idriss & Imane — Our Story",
+  "description": "A private, interactive relationship adventure, quiz journey, and memory sanctuary built exclusively for Idriss and Imane.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
