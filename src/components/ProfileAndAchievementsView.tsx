@@ -1,16 +1,15 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import {
+  ArrowLeftRight,
   Award,
   Brain,
   Camera,
   Compass,
   Heart,
   Image as ImageIcon,
-  KeyRound,
   Laugh,
   Lightbulb,
   Lock,
-  LogOut,
   Moon,
   RotateCcw,
   Sparkles,
@@ -65,7 +64,7 @@ interface ProfileAndAchievementsViewProps {
   onCouplePhotoUpdated: () => void;
   onChangeLang: (lang: LanguageCode) => void;
   onToggleTheme: () => void;
-  onSignOut: () => void;
+  onSwitchPartner: () => void;
 }
 
 const AVATAR_PRESETS = [
@@ -111,7 +110,7 @@ export function ProfileAndAchievementsView({
   onCouplePhotoUpdated,
   onChangeLang,
   onToggleTheme,
-  onSignOut,
+  onSwitchPartner,
 }: ProfileAndAchievementsViewProps) {
   const copy = UI_COPY[lang];
   const [displayName, setDisplayName] = useState(user.displayName);
@@ -119,10 +118,6 @@ export function ProfileAndAchievementsView({
   const [avatarUrl, setAvatarUrl] = useState(user.avatarUrl);
   const [profileSaving, setProfileSaving] = useState(false);
   const [couplePhotoSaving, setCouplePhotoSaving] = useState(false);
-
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [pwSaving, setPwSaving] = useState(false);
 
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -227,33 +222,6 @@ export function ProfileAndAchievementsView({
     }
   };
 
-  const handleChangePassword = async (e: FormEvent) => {
-    e.preventDefault();
-    setPwSaving(true);
-    setError(null);
-    setFeedback(null);
-    try {
-      await apiFetch('/api/auth/change-password', {
-        method: 'POST',
-        body: JSON.stringify({ currentPassword, newPassword }),
-      });
-      setCurrentPassword('');
-      setNewPassword('');
-      setFeedback(
-        pickText(
-          lang,
-          'Password changed securely.',
-          'Mot de passe modifié avec succès.',
-          'Kalmat s-ser t-baddlat b aman.'
-        )
-      );
-    } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Password change failed.');
-    } finally {
-      setPwSaving(false);
-    }
-  };
-
   return (
     <div className="max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -273,11 +241,16 @@ export function ProfileAndAchievementsView({
 
         <button
           type="button"
-          onClick={onSignOut}
-          className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#EAE0E5] dark:border-[#38293E] bg-white dark:bg-[#1C1420] text-sm font-medium text-[#9B1C26] dark:text-[#F8A8B0] hover:bg-[#FFF0F1] dark:hover:bg-[#3A161D] transition-colors self-start"
+          onClick={onSwitchPartner}
+          className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#EAE0E5] dark:border-[#38293E] bg-white dark:bg-[#1C1420] text-sm font-medium text-[#7A1C3D] dark:text-[#E67A9E] hover:bg-[#FDF5F7] dark:hover:bg-[#2B1726] transition-colors self-start"
         >
-          <LogOut size={16} />
-          {copy.signOut}
+          <ArrowLeftRight size={16} />
+          {pickText(
+            lang,
+            `Switch to ${partner?.displayName ?? (user.username === 'idriss' ? 'Imane' : 'Idriss')}`,
+            `Passer à ${partner?.displayName ?? (user.username === 'idriss' ? 'Imane' : 'Idriss')}`,
+            `Baddal l ${partner?.displayName ?? (user.username === 'idriss' ? 'Imane' : 'Idriss')}`
+          )}
         </button>
       </div>
 
@@ -532,55 +505,6 @@ export function ProfileAndAchievementsView({
             </div>
           </div>
 
-          {/* Password Change */}
-          <form
-            onSubmit={handleChangePassword}
-            className="rounded-3xl border border-[#EAE0E5] dark:border-[#38293E] bg-white dark:bg-[#1C1420] p-6 space-y-3"
-          >
-            <h2 className="text-lg font-semibold flex items-center gap-2">
-              <KeyRound size={18} className="text-[#7A1C3D] dark:text-[#E67A9E]" />
-              {pickText(lang, 'Change Password', 'Changer le Mot de Passe', 'Baddal Kalmat S-Ser')}
-            </h2>
-
-            <div>
-              <label htmlFor="pw-current" className="block text-xs font-medium mb-1">
-                {pickText(lang, 'Current Password', 'Mot de passe actuel', 'L-qdima')}
-              </label>
-              <input
-                id="pw-current"
-                type="password"
-                required
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-[#EAE0E5] dark:border-[#38293E] bg-[#FCF8F7] dark:bg-[#261C2B] px-3.5 text-sm"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="pw-new" className="block text-xs font-medium mb-1">
-                {pickText(lang, 'New Password', 'Nouveau mot de passe', 'J-jdida')}
-              </label>
-              <input
-                id="pw-new"
-                type="password"
-                required
-                minLength={4}
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-[#EAE0E5] dark:border-[#38293E] bg-[#FCF8F7] dark:bg-[#261C2B] px-3.5 text-sm"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={pwSaving || !currentPassword || newPassword.length < 4}
-              className="w-full min-h-[44px] rounded-xl bg-[#231820] text-white dark:bg-[#FAF5F7] dark:text-[#120D14] text-sm font-medium disabled:opacity-50"
-            >
-              {pwSaving
-                ? '...'
-                : pickText(lang, 'Update Password', 'Mettre à jour', 'Hfed Kalmat S-Ser')}
-            </button>
-          </form>
         </div>
       </div>
 

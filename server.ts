@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { and, desc, eq, sql } from 'drizzle-orm';
 import { db, isDatabaseConfigured, withUserRls } from './src/db/index.ts';
+import { createMemoryApiRouter } from './src/db/memoryApiRouter.ts';
 import {
   achievements,
   bucketList,
@@ -76,13 +77,11 @@ app.use((_req, res, next) => {
   next();
 });
 
-// Lazy initialization middleware for API routes (no eager startup probes)
-app.use('/api', async (_req, res, next) => {
+// When no external PostgreSQL DB is configured, run seamlessly on the in-memory store
+const memoryApiRouter = createMemoryApiRouter();
+app.use('/api', async (req, res, next) => {
   if (!isDatabaseConfigured()) {
-    res.status(503).json({
-      error:
-        'Database is not configured. Set DATABASE_URL (or SQL_HOST, SQL_USER, SQL_PASSWORD, SQL_DB_NAME) in environment variables.',
-    });
+    memoryApiRouter(req, res, next);
     return;
   }
   try {
@@ -187,6 +186,53 @@ app.post('/api/auth/logout', requireAuth, async (req: AuthRequest, res) => {
   } catch (err) {
     console.error('Logout error:', err);
     res.status(500).json({ error: 'Logout failed' });
+  }
+});
+
+app.post('/api/auth/switch', async (req, res) => {
+  try {
+    const rawUsername = String(req.body?.username ?? '').trim().toLowerCase();
+    if (rawUsername !== 'idriss' && rawUsername !== 'imane') {
+      res.status(400).json({ error: 'Invalid partner profile.' });
+      return;
+    }
+
+    const [user] = await db
+      .select()
+      .from(users)
+      .where(eq(users.username, rawUsername));
+
+    if (!user) {
+      res.status(404).json({ error: 'Profile not found.' });
+      return;
+    }
+
+    const token = generateSessionToken();
+    const tokenHash = hashSessionToken(token);
+    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+
+    await db.insert(sessions).values({
+      tokenHash,
+      userId: user.id,
+      expiresAt,
+    });
+
+    setSessionCookie(req, res, token);
+
+    res.json({
+      user: {
+        id: user.id,
+        username: user.username,
+        displayName: user.displayName,
+        avatarUrl: user.avatarUrl,
+        bio: user.bio,
+        preferredLang: user.preferredLang,
+        theme: user.theme,
+      },
+    });
+  } catch (err) {
+    console.error('Profile switch failed:', err);
+    res.status(500).json({ error: 'Could not switch profile.' });
   }
 });
 

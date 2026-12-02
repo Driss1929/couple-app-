@@ -14,14 +14,13 @@ import {
   Trophy,
   User as UserIcon,
 } from 'lucide-react';
-import { apiFetch, ApiError } from './lib/api.ts';
+import { apiFetch, ApiError, getActivePartner, setActivePartner } from './lib/api.ts';
 import { pickText, UI_COPY } from './lib/i18n.ts';
 import { resizeImageToDataUrl } from './lib/imageUpload.ts';
 import { CONTEXTUAL_MESSAGES, pickContextualMessage } from './data/extras.ts';
 import type { LanguageCode } from './types/quiz.ts';
 import type { AuthUser } from './middleware/auth.ts';
 import { FloatingHearts } from './components/FloatingHearts.tsx';
-import { LoginView } from './components/LoginView.tsx';
 import { ChapterView } from './components/ChapterView.tsx';
 import { FinalReportView } from './components/FinalReportView.tsx';
 import { DailyAndLettersView } from './components/DailyAndLettersView.tsx';
@@ -141,27 +140,35 @@ export default function App() {
     }
   }, []);
 
-  // Restore persistent session on initial load
+  // Load active partner directly on initial boot (no login required)
   useEffect(() => {
     let active = true;
     (async () => {
       try {
-        const session = await apiFetch<{ authenticated: boolean; user: AuthUser | null }>(
-          '/api/auth/session'
-        );
+        const data = await apiFetch<DashboardResponse>('/api/dashboard');
         if (!active) return;
-        if (session.authenticated && session.user) {
-          setUser(session.user);
-          setLang(session.user.preferredLang || 'en');
-          setTheme(session.user.theme || 'light');
-          await loadDashboard();
-        } else {
-          setUser(null);
-        }
+        setDashboard(data);
+        setUser(data.viewer);
+        setLang(data.viewer.preferredLang || 'en');
+        setTheme(data.viewer.theme || 'light');
       } catch {
-        if (active) setUser(null);
+        // fallback retry via session endpoint
+        try {
+          const session = await apiFetch<{ authenticated: boolean; user: AuthUser | null }>(
+            '/api/auth/session'
+          );
+          if (!active) return;
+          if (session.user) {
+            setUser(session.user);
+            setLang(session.user.preferredLang || 'en');
+            setTheme(session.user.theme || 'light');
+            await loadDashboard();
+          }
+        } catch {
+          // ignore
+        }
       } finally {
-        if (active) setAuthChecked(false || true);
+        if (active) setAuthChecked(true);
       }
     })();
     return () => {
@@ -303,10 +310,18 @@ export default function App() {
     }
   };
 
-  const handleLoginSuccess = async (loggedInUser: AuthUser) => {
-    setUser(loggedInUser);
-    setLang(loggedInUser.preferredLang || 'en');
-    setTheme(loggedInUser.theme || 'light');
+  const handleSwitchPartner = async () => {
+    const current = user?.username ?? getActivePartner();
+    const nextPartner = current === 'idriss' ? 'imane' : 'idriss';
+    setActivePartner(nextPartner);
+    try {
+      await apiFetch('/api/auth/switch', {
+        method: 'POST',
+        body: JSON.stringify({ username: nextPartner }),
+      });
+    } catch {
+      // header X-Viewer-Username handles switching even without cookies
+    }
     setRoute({ view: 'journey' });
     window.location.hash = '#/journey';
     await loadDashboard();
@@ -346,34 +361,11 @@ export default function App() {
     }
   };
 
-  const handleSignOut = async () => {
-    try {
-      await apiFetch('/api/auth/logout', { method: 'POST' });
-    } finally {
-      setUser(null);
-      setDashboard(null);
-      setRoute({ view: 'journey' });
-      window.location.hash = '';
-    }
-  };
-
-  if (!authChecked) {
+  if (!authChecked || !user) {
     return (
       <div className="min-h-dvh flex items-center justify-center bg-[#FCF8F7] dark:bg-[#120D14]">
         <div className="w-9 h-9 rounded-full border-2 border-[#7A1C3D] border-t-transparent animate-spin" />
       </div>
-    );
-  }
-
-  if (!user) {
-    return (
-      <LoginView
-        lang={lang}
-        onChangeLang={(code) => void handleChangeLang(code)}
-        theme={theme}
-        onToggleTheme={() => void handleToggleTheme()}
-        onLoginSuccess={(u) => void handleLoginSuccess(u)}
-      />
     );
   }
 
@@ -848,6 +840,7 @@ export default function App() {
 
         {route.view === 'daily' && (
           <DailyAndLettersView
+            key={user.username}
             user={user}
             partnerDisplayName={partnerName}
             lang={lang}
@@ -857,6 +850,7 @@ export default function App() {
 
         {(route.view === 'memories' || route.view === 'bucket') && (
           <MemoriesAndBucketView
+            key={user.username}
             mode={route.view}
             user={user}
             lang={lang}
@@ -866,6 +860,7 @@ export default function App() {
 
         {route.view === 'profile' && dashboard && (
           <ProfileAndAchievementsView
+            key={user.username}
             user={user}
             partner={dashboard.partner}
             couplePhotoUrl={dashboard.couplePhotoUrl ?? ''}
@@ -881,7 +876,7 @@ export default function App() {
             onCouplePhotoUpdated={() => void loadDashboard()}
             onChangeLang={(code) => void handleChangeLang(code)}
             onToggleTheme={() => void handleToggleTheme()}
-            onSignOut={() => void handleSignOut()}
+            onSwitchPartner={() => void handleSwitchPartner()}
           />
         )}
       </main>

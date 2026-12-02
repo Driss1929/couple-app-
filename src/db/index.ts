@@ -21,36 +21,40 @@ export const isDatabaseConfigured = () =>
 export const createPool = () => {
   if (!global._postgresPool) {
     const connectionString = getConnectionString();
-    global._postgresPool = connectionString
-      ? new Pool({
-          connectionString,
-          ssl:
-            connectionString.includes('localhost') ||
-            connectionString.includes('127.0.0.1')
-              ? false
-              : { rejectUnauthorized: false },
-          max: 10,
-          connectionTimeoutMillis: 15000,
-        })
-      : new Pool({
-          host: process.env.SQL_HOST,
-          user: process.env.SQL_USER,
-          password: process.env.SQL_PASSWORD,
-          database: process.env.SQL_DB_NAME,
-          max: 10,
-          connectionTimeoutMillis: 15000,
-        });
+    try {
+      global._postgresPool = connectionString
+        ? new Pool({
+            connectionString,
+            ssl:
+              connectionString.includes('localhost') ||
+              connectionString.includes('127.0.0.1')
+                ? false
+                : { rejectUnauthorized: false },
+            max: 10,
+            connectionTimeoutMillis: 15000,
+          })
+        : new Pool({
+            host: process.env.SQL_HOST,
+            user: process.env.SQL_USER,
+            password: process.env.SQL_PASSWORD,
+            database: process.env.SQL_DB_NAME,
+            max: 10,
+            connectionTimeoutMillis: 15000,
+          });
 
-    global._postgresPool.on('error', (err) => {
-      console.error('Unexpected error on idle SQL pool client:', err);
-    });
+      global._postgresPool.on('error', (err) => {
+        console.error('Unexpected error on idle SQL pool client:', err);
+      });
+    } catch {
+      console.warn('[AI Studio] PostgreSQL pool not initialized — using in-memory store');
+    }
   }
   return global._postgresPool;
 };
 
 const pool = createPool();
 
-export const db = drizzle(pool, { schema });
+export const db = pool ? drizzle(pool, { schema }) : ({} as ReturnType<typeof drizzle<typeof schema>>);
 
 export type DbOrTx = typeof db | Parameters<Parameters<typeof db.transaction>[0]>[0];
 

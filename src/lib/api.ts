@@ -16,12 +16,32 @@ export class ApiError extends Error {
   }
 }
 
+const ACTIVE_PARTNER_KEY = 'idriss_imane_active_partner';
+
+export function getActivePartner(): 'idriss' | 'imane' {
+  try {
+    const saved = window.localStorage.getItem(ACTIVE_PARTNER_KEY);
+    return saved === 'imane' ? 'imane' : 'idriss';
+  } catch {
+    return 'idriss';
+  }
+}
+
+export function setActivePartner(username: 'idriss' | 'imane'): void {
+  try {
+    window.localStorage.setItem(ACTIVE_PARTNER_KEY, username);
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export async function apiFetch<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
   const headers = new Headers(options.headers || {});
   headers.set('X-Requested-With', 'IdrissImaneApp');
+  headers.set('X-Viewer-Username', getActivePartner());
   if (options.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }

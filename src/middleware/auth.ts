@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import { and, eq, gt } from 'drizzle-orm';
-import { db } from '../db/index.ts';
+import { db, isDatabaseConfigured } from '../db/index.ts';
+import { memoryStore } from '../db/memoryStore.ts';
 import { sessions, users } from '../db/schema.ts';
 import { hashSessionToken } from '../lib/crypto.ts';
 import type { PartnerUsername } from '../lib/journeyLogic.ts';
@@ -40,39 +41,71 @@ export function extractSessionToken(req: Request): string | null {
 export async function resolveSessionUser(
   req: Request
 ): Promise<{ user: AuthUser; tokenHash: string } | null> {
+  const requestedViewer = String(req.headers['x-viewer-username'] ?? '')
+    .trim()
+    .toLowerCase();
+  const preferredUsername: PartnerUsername =
+    requestedViewer === 'imane' ? 'imane' : 'idriss';
+
+  if (!isDatabaseConfigured()) {
+    const memUser = memoryStore.getUserByUsername(preferredUsername)!;
+    return { tokenHash: 'memory', user: memUser };
+  }
+
   const token = extractSessionToken(req);
-  if (!token) return null;
+  if (token) {
+    const tokenHash = hashSessionToken(token);
+    const now = new Date();
 
-  const tokenHash = hashSessionToken(token);
-  const now = new Date();
+    const rows = await db
+      .select({
+        userId: users.id,
+        username: users.username,
+        displayName: users.displayName,
+        avatarUrl: users.avatarUrl,
+        bio: users.bio,
+        preferredLang: users.preferredLang,
+        theme: users.theme,
+      })
+      .from(sessions)
+      .innerJoin(users, eq(sessions.userId, users.id))
+      .where(and(eq(sessions.tokenHash, tokenHash), gt(sessions.expiresAt, now)));
 
-  const rows = await db
-    .select({
-      userId: users.id,
-      username: users.username,
-      displayName: users.displayName,
-      avatarUrl: users.avatarUrl,
-      bio: users.bio,
-      preferredLang: users.preferredLang,
-      theme: users.theme,
-    })
-    .from(sessions)
-    .innerJoin(users, eq(sessions.userId, users.id))
-    .where(and(eq(sessions.tokenHash, tokenHash), gt(sessions.expiresAt, now)));
+    const match = rows[0];
+    if (match && (!requestedViewer || match.username === preferredUsername)) {
+      return {
+        tokenHash,
+        user: {
+          id: match.userId,
+          username: match.username as PartnerUsername,
+          displayName: match.displayName,
+          avatarUrl: match.avatarUrl,
+          bio: match.bio,
+          preferredLang: (match.preferredLang as 'en' | 'fr' | 'darija') || 'en',
+          theme: (match.theme as 'light' | 'dark') || 'light',
+        },
+      };
+    }
+  }
 
-  const match = rows[0];
-  if (!match) return null;
+  // Passwordless fallback: resolve directly to preferred partner (default 'idriss')
+  const [fallbackUser] = await db
+    .select()
+    .from(users)
+    .where(eq(users.username, preferredUsername));
+
+  if (!fallbackUser) return null;
 
   return {
-    tokenHash,
+    tokenHash: 'direct',
     user: {
-      id: match.userId,
-      username: match.username as PartnerUsername,
-      displayName: match.displayName,
-      avatarUrl: match.avatarUrl,
-      bio: match.bio,
-      preferredLang: (match.preferredLang as 'en' | 'fr' | 'darija') || 'en',
-      theme: (match.theme as 'light' | 'dark') || 'light',
+      id: fallbackUser.id,
+      username: fallbackUser.username as PartnerUsername,
+      displayName: fallbackUser.displayName,
+      avatarUrl: fallbackUser.avatarUrl,
+      bio: fallbackUser.bio,
+      preferredLang: (fallbackUser.preferredLang as 'en' | 'fr' | 'darija') || 'en',
+      theme: (fallbackUser.theme as 'light' | 'dark') || 'light',
     },
   };
 }
