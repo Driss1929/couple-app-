@@ -14,6 +14,7 @@ import {
 } from './scoring.ts';
 import { ALL_QUESTIONS } from '../data/allQuestions.ts';
 import { CHAPTERS_META } from '../data/chaptersMeta.ts';
+import { DAILY_QUESTIONS_POOL, DATE_IDEAS_POOL, SURPRISE_CHALLENGES_SEED } from '../data/extras.ts';
 import type { QuestionFormat } from '../types/quiz.ts';
 
 test('scrypt password hashing and verification work securely', () => {
@@ -91,14 +92,14 @@ test('chapter state machine transitions: in_progress -> waiting -> results_ready
     ['results_ready', 'next_chapter_unlocked']
   );
 
-  // 4. Chapter 20 finishes -> results_ready, no Chapter 21
-  const ch20 = evaluateChapterTransition({
-    chapterNumber: 20,
+  // 4. Chapter 50 finishes -> results_ready, no Chapter 51
+  const ch50 = evaluateChapterTransition({
+    chapterNumber: 50,
     totalRequiredCount: 25,
     idrissAnsweredCount: 25,
     imaneAnsweredCount: 25,
     previousProgress: {
-      chapterNumber: 20,
+      chapterNumber: 50,
       isUnlocked: true,
       idrissCompleted: true,
       imaneCompleted: false,
@@ -106,10 +107,10 @@ test('chapter state machine transitions: in_progress -> waiting -> results_ready
     },
     actorUsername: 'imane',
   });
-  assert.equal(ch20.shouldUnlockNextChapter, false);
-  assert.equal(ch20.nextChapterNumberToUnlock, null);
+  assert.equal(ch50.shouldUnlockNextChapter, false);
+  assert.equal(ch50.nextChapterNumberToUnlock, null);
   assert.deepEqual(
-    ch20.emittedEvents.map((e) => e.eventType),
+    ch50.emittedEvents.map((e) => e.eventType),
     ['results_ready']
   );
 });
@@ -118,9 +119,9 @@ test('canAccessChapter blocks direct URL bypass to locked chapters', () => {
   const unlocked = new Set([1]);
   assert.equal(canAccessChapter(1, unlocked), true);
   assert.equal(canAccessChapter(2, unlocked), false);
-  assert.equal(canAccessChapter(20, unlocked), false);
+  assert.equal(canAccessChapter(50, unlocked), false);
   assert.equal(canAccessChapter(0, unlocked), false);
-  assert.equal(canAccessChapter(21, unlocked), false);
+  assert.equal(canAccessChapter(51, unlocked), false);
   assert.equal(canAccessChapter(NaN, unlocked), false);
 });
 
@@ -216,9 +217,12 @@ test('deterministic similarity and prediction accuracy scoring produces exact re
   assert.equal(finalReport.howWellImaneKnowsIdriss, 0);
 });
 
-test('question bank satisfies 20 chapters, >=500 unique PG-safe questions, and all 13 formats', () => {
-  assert.equal(CHAPTERS_META.length, 20);
-  assert.ok(ALL_QUESTIONS.length >= 500, `Expected >=500 questions, found ${ALL_QUESTIONS.length}`);
+test('question bank satisfies 50 chapters, >=1500 unique PG-safe questions, 365+ daily/challenges, 500+ dates, and all 13 formats', () => {
+  assert.equal(CHAPTERS_META.length, 50);
+  assert.ok(ALL_QUESTIONS.length >= 1500, `Expected >=1500 questions, found ${ALL_QUESTIONS.length}`);
+  assert.ok(DAILY_QUESTIONS_POOL.length >= 365, `Expected >=365 daily questions, found ${DAILY_QUESTIONS_POOL.length}`);
+  assert.ok(SURPRISE_CHALLENGES_SEED.length >= 365, `Expected >=365 surprise challenges, found ${SURPRISE_CHALLENGES_SEED.length}`);
+  assert.ok(DATE_IDEAS_POOL.length >= 500, `Expected >=500 date ideas, found ${DATE_IDEAS_POOL.length}`);
 
   const perChapter = new Map<number, number>();
   const formatsSeen = new Set<QuestionFormat>();
@@ -240,7 +244,7 @@ test('question bank satisfies 20 chapters, >=500 unique PG-safe questions, and a
     promptsSeen.add(key);
   }
 
-  for (let ch = 1; ch <= 20; ch++) {
+  for (let ch = 1; ch <= 50; ch++) {
     const count = perChapter.get(ch) ?? 0;
     assert.ok(count >= 25, `Chapter ${ch} has only ${count} questions (need >= 25)`);
   }

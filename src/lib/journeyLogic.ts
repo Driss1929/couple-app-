@@ -1,5 +1,7 @@
 export type PartnerUsername = 'idriss' | 'imane';
 
+export const TOTAL_CHAPTERS = 50;
+
 export type ChapterViewState =
   | 'locked'
   | 'in_progress'
@@ -44,11 +46,7 @@ export interface ChapterTransitionResult {
 }
 
 /**
- * Pure state-transition evaluator for Idriss & Imane's progressive chapter unlocking.
- * - A partner completes a chapter once they have submitted (or explicitly skipped) all required questions.
- * - If only one partner has finished, `resultsUnlocked` stays false and that partner enters the `'waiting'` screen.
- * - Only when BOTH Idriss and Imane have finished does `resultsUnlocked` flip to true, triggering
- *   `results_ready` and unlocking Chapter N + 1 (`next_chapter_unlocked`).
+ * Pure state-transition evaluator for Idriss & Imane's progressive 50-chapter unlocking.
  */
 export function evaluateChapterTransition(
   input: ChapterEvaluationInput
@@ -117,7 +115,7 @@ export function evaluateChapterTransition(
       message: `Both Idriss and Imane completed Chapter ${chapterNumber}! Results are ready to reveal.`,
     });
 
-    if (chapterNumber < 20) {
+    if (chapterNumber < TOTAL_CHAPTERS) {
       shouldUnlockNextChapter = true;
       nextChapterNumberToUnlock = chapterNumber + 1;
       emittedEvents.push({
@@ -147,7 +145,7 @@ export function canAccessChapter(
   chapterNumber: number,
   unlockedChapterNumbers: Set<number>
 ): boolean {
-  if (!Number.isInteger(chapterNumber) || chapterNumber < 1 || chapterNumber > 20) {
+  if (!Number.isInteger(chapterNumber) || chapterNumber < 1 || chapterNumber > TOTAL_CHAPTERS) {
     return false;
   }
   return unlockedChapterNumbers.has(chapterNumber);

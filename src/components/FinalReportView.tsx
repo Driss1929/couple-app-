@@ -65,7 +65,7 @@ export function FinalReportView({ lang, onBack }: FinalReportViewProps) {
       <div className="max-w-4xl mx-auto py-16 px-4 text-center">
         <div className="inline-block w-10 h-10 rounded-full border-2 border-[#7A1C3D] border-t-transparent animate-spin" />
         <p className="mt-4 text-sm text-[#6E5D68] dark:text-[#B9A9B8]">
-          {pickText(lang, 'Compiling your 20-chapter story...', 'Préparation de votre grand bilan...', 'Kanwajdo t-taqrir l-kabir dyalkom...')}
+          {pickText(lang, 'Compiling your 50-chapter story...', 'Préparation de votre grand bilan en 50 chapitres...', 'Kanwajdo t-taqrir l-kabir dyal 50 fassl...')}
         </p>
       </div>
     );
@@ -115,7 +115,7 @@ export function FinalReportView({ lang, onBack }: FinalReportViewProps) {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <div className="max-w-xl">
             <p className="text-xs font-medium uppercase tracking-widest text-[#F7D7E2] mb-2">
-              {pickText(lang, '20 Chapters Completed Together', '20 Chapitres Complétés Ensemble', '20 Fassl Kamlin Bjouj')}
+              {pickText(lang, '50 Chapters Completed Together', '50 Chapitres Complétés Ensemble', '50 Fassl Kamlin Bjouj')}
             </p>
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">
               {copy.finalReportTitle}
@@ -123,9 +123,9 @@ export function FinalReportView({ lang, onBack }: FinalReportViewProps) {
             <p className="mt-3 text-sm sm:text-base text-white/85 leading-relaxed">
               {pickText(
                 lang,
-                'Every choice, prediction, and heartfelt reflection from Idriss & Imane across 520 questions, unified into one keepsake dossier.',
-                'Chaque choix, prédiction et confidence d’Idriss et Imane à travers 520 questions, réunis dans votre dossier souvenir.',
-                'Kol ikhtiyar w tawaqo3 w hadra mn l-qalb dyal Idriss w Imane f 520 so2al, majmou3in hna.'
+                'Every choice, prediction, and heartfelt reflection from Idriss & Imane across 1,540 moments, unified into one keepsake dossier.',
+                'Chaque choix, prédiction et confidence d’Idriss et Imane à travers 1 540 moments, réunis dans votre dossier souvenir.',
+                'Kol ikhtiyar w tawaqo3 w hadra mn l-qalb dyal Idriss w Imane f 1,540 so2al, majmou3in hna.'
               )}
             </p>
           </div>

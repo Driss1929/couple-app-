@@ -65,7 +65,7 @@ export function LoginView({
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A0812]/90 via-[#1A0812]/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
             <p className="text-xs font-medium tracking-wide text-[#F3D3DF] mb-2">
-              Idriss &amp; Imane · 20 Chapters · 520 Moments
+              Idriss &amp; Imane · 50 Chapters · 1,540 Moments
             </p>
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-white">
               {copy.signInTitle}

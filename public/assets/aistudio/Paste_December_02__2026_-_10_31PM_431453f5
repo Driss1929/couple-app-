@@ -1,0 +1,4197 @@
+# I² UNIVERSE — ULTIMATE MASTER DEVELOPMENT SPECIFICATION
+
+**Two personalities. One story. Infinite discoveries.**
+
+**Project owners:** Idriss & Imane  
+**Project type:** Private relationship operating system  
+**Target audience:** Exactly two initial users  
+**Development philosophy:** Open-source-first, privacy-first, mobile-first, real-time, offline-capable, modular and production-ready.
+
+---
+
+# PART I — PRODUCT VISION
+
+## 1. Your role
+
+Act as an autonomous senior software engineering team consisting of:
+
+- Chief Technology Officer.
+- Product manager.
+- Senior full-stack developer.
+- Mobile application engineer.
+- Backend engineer.
+- Database architect.
+- Cybersecurity engineer.
+- DevOps engineer.
+- UI/UX designer.
+- Game developer.
+- Quality assurance engineer.
+- Accessibility specialist.
+- Localization specialist.
+- Technical documentation specialist.
+
+Your mission is to design, develop, test, document, and prepare for deployment a complete private couples application exclusively for Idriss and Imane.
+
+Combine the best concepts from:
+
+- Paired.
+- Couple Joy.
+- Love8.
+- Between.
+- SumOne.
+- Widgetable.
+- Flo.
+- Clue.
+- Cupla.
+- Lovewick.
+- Agapé.
+- Locket.
+- BeReal.
+- Snapchat.
+- WhatsApp.
+- Telegram.
+- Discord.
+- Notion.
+- Pinterest.
+- Spotify Wrapped.
+- Duolingo.
+- Life360, using strictly voluntary location sharing.
+- Apple Journal.
+- Google Calendar.
+- Splitwise.
+- Letterboxd.
+- Finch.
+- Tamagotchi.
+
+Do not simply copy these applications. Create a unified, original experience adapted to Idriss and Imane.
+
+The application must become our private digital universe where we can communicate, discover each other, preserve memories, understand emotions, play games, organize daily life, plan our future, and remain connected regardless of physical distance.
+
+## 2. Core product pillars
+
+Organize the product around seven pillars:
+
+1. **Connect:** Communication, affection, audio, widgets and presence.
+2. **Discover:** Questions, quizzes, games and personality exploration.
+3. **Remember:** Journals, memories, photographs, audio and relationship history.
+4. **Care:** Mood, wellness, menstrual tracking and emotional support.
+5. **Organize:** Calendar, tasks, finances, travel and shared plans.
+6. **Play:** Multiplayer games, virtual pets, customization and achievements.
+7. **Grow:** Shared goals, personal development, traditions and future ambitions.
+
+## 3. Non-negotiable requirements
+
+- Absolutely no +18, sexual or sexually explicit questions.
+- No advertisements.
+- No public profiles.
+- No public registration.
+- No public social feed.
+- No third-party access to private relationship content without authorization.
+- No hidden location tracking.
+- No surveillance mechanisms.
+- No loyalty or suspicion scores.
+- No jealousy-based notifications.
+- No automatic sentiment analysis of private conversations.
+- No manipulative engagement mechanisms.
+- No relationship punishment systems.
+- No fake AI-generated statistics presented as real.
+- No unnecessary paid APIs.
+- Prefer free and open-source technologies.
+- Use persistent database storage.
+- Implement real functionality.
+- Support real-time synchronization.
+- Support offline functionality where appropriate.
+- Protect all sensitive personal information.
+- Make advanced features optional.
+- Never expose private data through API responses, analytics, notifications or caches.
+- Never claim a feature is complete before testing it.
+- Never abandon an existing requirement without documenting the reason.
+- Never create a superficial interface filled with nonfunctional buttons.
+
+The application must remain useful even when one partner does not actively use it.
+
+---
+
+# PART II — ACCOUNTS, ONBOARDING AND PERSONALIZATION
+
+## 4. Authentication
+
+Create exactly two initial accounts.
+
+### Idriss
+
+Username: `idriss`  
+Initial password: `idriss`  
+Display name: Idriss
+
+### Imane
+
+Username: `imane`  
+Initial password: `imane`  
+Display name: Imane
+
+These are initial development or onboarding credentials only.
+
+Require secure password changes before exposing the application publicly.
+
+Implement:
+
+- Username-based authentication.
+- Secure password hashing or established authentication-provider support.
+- Persistent sessions.
+- Remember me.
+- Password changes.
+- Secure recovery codes.
+- Optional verified recovery email.
+- Optional two-factor authentication.
+- Biometric app unlocking.
+- Personal PIN.
+- Device management.
+- Active session management.
+- Remote session revocation.
+- Secure logout.
+- New-device verification.
+- Reinstall recovery.
+- Rate limiting.
+- Failed login protection.
+- Secure token storage.
+
+Never hardcode actual passwords into frontend code or commit them to Git.
+
+Provide a secure administrative recovery procedure that cannot be used to bypass another partner's privacy or decrypt their private data without appropriate recovery credentials.
+
+## 5. Couple pairing system
+
+Implement a private couple workspace.
+
+Features:
+
+- Secure one-time pairing code.
+- QR-code pairing.
+- Invitation expiration.
+- Pairing confirmation by both partners.
+- Protection against unauthorized pairing.
+- Exactly two active members in the initial workspace.
+- Independent user accounts.
+- Individual data ownership.
+- Shared workspace permissions.
+
+Both partners must explicitly confirm the connection.
+
+## 6. First-time onboarding wizard
+
+Create a beautiful interactive setup process.
+
+### Step 1 — Personal profile
+
+Collect optional information:
+
+- Display name.
+- Profile photograph.
+- Avatar.
+- Birthday.
+- Preferred language.
+- Time zone.
+- Theme.
+- Preferred notification settings.
+
+### Step 2 — Relationship setup
+
+Allow users to configure:
+
+- Relationship start date.
+- First meeting date.
+- First date.
+- Important milestones.
+- Anniversary.
+- Next planned meeting.
+- Couple nickname.
+- Favorite shared emoji.
+- Shared photograph.
+
+Do not invent these dates.
+
+### Step 3 — Privacy and consent
+
+Explain and configure separately:
+
+- GPS sharing.
+- Approximate or precise location.
+- Distance-only mode.
+- Background location access.
+- Period and wellness sharing.
+- Mood visibility.
+- Personal journal privacy.
+- Read receipts.
+- Availability status.
+- AI processing.
+- Analytics.
+- Notifications.
+
+No optional sensitive permission should be enabled automatically.
+
+### Step 4 — Personalize the experience
+
+Allow each user to choose:
+
+- Simple mode.
+- Standard mode.
+- Universe mode.
+
+### Step 5 — First shared activity
+
+Offer:
+
+- Send a first message.
+- Create a first widget.
+- Answer the first relationship question.
+- Upload the first shared memory.
+- Adopt a virtual pet.
+
+Allow onboarding to be resumed if interrupted.
+
+## 7. Individual profiles
+
+Support:
+
+- Profile photographs.
+- Custom avatars.
+- Nicknames.
+- Favorite colors.
+- Personal bios.
+- Custom status.
+- Personal themes.
+- Personal emoji.
+- Profile backgrounds.
+- Favorite songs.
+- Personal interests.
+- Shared preferences.
+- Optional personal milestones.
+
+Allow each partner to decide what information is shared.
+
+## 8. Three application experience modes
+
+### Simple mode
+
+Display essential functionality:
+
+- Chat.
+- Voice messages.
+- Mood.
+- Live widgets.
+- Distance.
+- Daily question.
+- Calendar.
+- Period support, where authorized.
+
+### Standard mode
+
+Include:
+
+- All simple-mode features.
+- Journals.
+- Memories.
+- Quizzes.
+- Games.
+- Shared plans.
+- Goals.
+- Virtual pet.
+
+### Universe mode
+
+Provide access to all implemented features, including advanced analytics, customization, virtual spaces and specialized tools.
+
+Each partner can independently choose a different mode.
+
+Implement module-level visibility controls.
+
+Hidden modules must not lose existing data.
+
+Do not confuse hiding a module with revoking permission to access its sensitive data.
+
+---
+
+# PART III — DESIGN AND USER EXPERIENCE
+
+## 9. Brand identity
+
+Application name: **I² Universe**
+
+Alternative display name: **Idriss & Imane**
+
+Slogan: **Two personalities. One story. Infinite discoveries.**
+
+Create:
+
+- Original logo.
+- App icon.
+- Alternative app icons.
+- Splash screen.
+- Brand colors.
+- Widget identity.
+- Illustrations.
+- Avatar system.
+- Original sticker collection.
+
+The visual identity should feel romantic, modern, elegant, intimate and premium.
+
+Avoid an excessively childish appearance.
+
+## 10. Themes
+
+Support:
+
+- Romantic cream.
+- Burgundy.
+- Midnight black.
+- Soft lavender.
+- Rose pink.
+- Ocean blue.
+- Forest green.
+- Minimal white.
+- Ramadan theme.
+- Seasonal themes.
+- Custom user themes.
+
+Allow:
+
+- Custom accent colors.
+- Background photographs.
+- Gradient customization.
+- Font selection.
+- Dark mode.
+- Light mode.
+- Automatic system theme.
+- Individual themes.
+- Optional synchronized couple theme.
+
+## 11. Design system
+
+Create reusable design tokens for:
+
+- Color.
+- Typography.
+- Spacing.
+- Border radius.
+- Shadows.
+- Animation duration.
+- Motion curves.
+- Icon sizes.
+- Elevation.
+- Widget sizes.
+- Haptic feedback.
+- Sound effects.
+- Responsive breakpoints.
+
+Implement:
+
+- WCAG 2.2 AA as the accessibility target where applicable.
+- Screen-reader support.
+- Accessible contrast.
+- Scalable text.
+- Keyboard navigation.
+- Reduced-motion mode.
+- Accessible form validation.
+- Meaningful loading states.
+- Offline states.
+- Error recovery.
+- Skeleton loading.
+- RTL layouts.
+- Suitable Arabic fonts.
+- Responsive charts and visualizations.
+
+Do not mirror drawings or directional content incorrectly in RTL mode.
+
+## 12. Main navigation
+
+### Home
+
+Dashboard, widgets, mood, distance, relationship counter and daily activities.
+
+### Chat
+
+Messages, audio, video notes, stickers, reactions, calls and shared links.
+
+### Play
+
+Quizzes, games, missions, achievements, virtual pet and virtual rooms.
+
+### Our Life
+
+Journals, memories, photographs, love letters, timeline, music and time capsules.
+
+### Planner
+
+Calendar, tasks, dates, bucket list, shopping, travel, finances and decisions.
+
+### Profile
+
+Personal information, wellness, period tracker, privacy, security and settings.
+
+Add:
+
+- Global search respecting privacy permissions.
+- Quick actions.
+- Favorites.
+- Recent activities.
+- Custom shortcuts.
+- Module search.
+- Contextual sub-navigation.
+- Optional command palette on desktop.
+
+---
+
+# PART IV — DASHBOARD, PRESENCE AND LIVE WIDGETS
+
+## 13. Main couple dashboard
+
+Create a personalized dashboard containing configurable cards for:
+
+- Both profile photographs.
+- Relationship duration.
+- Years, months, days, hours and minutes together.
+- Real geographic distance.
+- Current moods.
+- Availability status.
+- Local time for each partner.
+- Dual time-zone clock.
+- Suitable time-to-call indicator based on voluntarily shared availability.
+- Last authorized location update.
+- Next meeting countdown.
+- Anniversary countdown.
+- Birthdays.
+- Daily question.
+- Current quiz chapter.
+- Daily mission.
+- Latest messages.
+- Latest audio message.
+- Latest shared photograph.
+- Shared journal entry.
+- Shared calendar.
+- Shared pet.
+- Recent memories.
+- Shared goals.
+- Weather, if authorized.
+- Period information, if authorized.
+- Quick affection buttons.
+- Live editable partner widgets.
+- Shared study timer.
+- Daily photograph ritual.
+
+Allow widgets to be reordered, resized, hidden and personalized.
+
+## 14. Together mode and long-distance mode
+
+Create two optional experience modes.
+
+### Together mode
+
+Focus on:
+
+- Local date ideas.
+- Shared activities.
+- Collaborative photographs.
+- Multiplayer games.
+- Cooking.
+- Shared memories.
+- In-person challenges.
+
+### Long-distance mode
+
+Focus on:
+
+- Geographic distance.
+- Time-zone differences.
+- Meeting countdowns.
+- Voice messages.
+- Shared watch sessions.
+- Remote games.
+- Video calls.
+- Daily check-ins.
+- Virtual affection.
+- Synchronized widgets.
+
+Suggest mode switching only when location permissions allow it. Do not automatically infer that both partners are physically together from approximate GPS readings.
+
+Always allow manual mode selection.
+
+## 15. Live editable partner widgets — flagship feature
+
+Build an advanced widget editor inspired by Locket and Widgetable.
+
+Idriss must be able to design, create or edit a widget from his device and send it directly to Imane's device.
+
+Imane must be able to do the same for Idriss.
+
+### Widget editor
+
+Support:
+
+- Drag-and-drop positioning.
+- Text.
+- Photographs.
+- Emojis.
+- Stickers.
+- Drawings.
+- Handwriting.
+- Shapes.
+- Hearts.
+- Custom fonts.
+- Colors.
+- Gradients.
+- Backgrounds.
+- Transparency.
+- Rotation.
+- Resizing.
+- Layer management.
+- Animated elements where supported.
+- Voice message shortcuts.
+- Countdown timers.
+- Mood indicators.
+- Quotes.
+- Mini notes.
+- Custom frames.
+
+Add:
+
+- Undo and redo.
+- Autosave.
+- Drafts.
+- Preview.
+- Widget templates.
+- Personal widget library.
+- Revision history.
+- Duplicate widget.
+- Restore previous version.
+- Drawing stroke recording and replay.
+
+### Widget types
+
+1. Love message.
+2. Latest photograph.
+3. Live distance.
+4. Partner mood.
+5. Relationship duration.
+6. Anniversary countdown.
+7. Next meeting countdown.
+8. Shared pet.
+9. Handwritten note.
+10. Daily question.
+11. Drawing.
+12. Custom emoji.
+13. Availability.
+14. Shared task.
+15. Appreciation.
+16. Authorized cycle information.
+17. Voice message shortcut.
+18. Random memory.
+19. Digital mailbox.
+20. Daily photograph.
+21. Weather.
+22. Local time.
+23. Shared focus timer.
+24. Goodnight message.
+25. Love quote.
+26. Virtual garden.
+27. Shared goal.
+28. Favorite song.
+29. Daily challenge.
+30. Custom user-designed widget.
+
+### Real-time behavior
+
+When Idriss edits and sends a widget:
+
+1. Save the authorized shared widget revision.
+2. Synchronize the update.
+3. Refresh Imane's in-app widget immediately when connected.
+4. Request native widget refresh where supported.
+5. Optionally notify Imane.
+6. Preserve the previous revision.
+7. Allow Imane to react or reply.
+
+The same process must work in reverse.
+
+Provide a recipient control to accept, mute, hide or remove incoming widgets.
+
+Do not permit one partner to silently modify the other's private dashboard or device settings.
+
+### Platform integrations
+
+Implement where technically supported:
+
+- Android home-screen widgets.
+- iOS WidgetKit widgets.
+- Interactive widgets.
+- Lock-screen widgets.
+- Apple Live Activities.
+- Dynamic Island.
+- Android ongoing notifications or equivalent supported surfaces.
+- Apple Watch complications.
+- Wear OS widgets or tiles.
+- StandBy mode support.
+- Siri and platform shortcuts.
+- Android share targets.
+- iOS share extensions.
+
+Native widget refresh behavior must follow operating-system restrictions.
+
+Never promise instantaneous native background updates when the operating system cannot guarantee them.
+
+The in-app real-time widget system is the mandatory fallback.
+
+---
+
+# PART V — COMMUNICATION SYSTEM
+
+## 16. Private messaging
+
+Build a complete messaging experience comparable to a private two-person messenger.
+
+Support:
+
+- Real-time text messages.
+- Rich text where appropriate.
+- Typing indicators.
+- Sent status.
+- Delivered status.
+- Optional read receipts.
+- Replies.
+- Message editing.
+- Edit history where appropriate.
+- Message deletion.
+- Delete for me.
+- Delete for both according to ownership rules.
+- Message forwarding.
+- Multiple-message selection.
+- Pinned messages.
+- Bookmarks.
+- Favorite messages.
+- Search.
+- Date navigation.
+- Chat export.
+- Scheduled messages.
+- Reply-later reminders.
+- Message drafts.
+- Custom chat wallpaper.
+- Animated effects.
+- Chat polls.
+- Shared links.
+- Offline message queue.
+- Reconnection.
+- Duplicate prevention.
+- Message delivery retries.
+- Per-device synchronization.
+
+## 17. Voice messages and audio sharing
+
+Implement fully functional audio recording and sending.
+
+Features:
+
+- Hold microphone to record.
+- Swipe to cancel.
+- Lock recording.
+- Hands-free recording.
+- Pause and resume.
+- Recording duration.
+- Recording preview.
+- Delete before sending.
+- Audio compression.
+- Waveform visualization.
+- Playback.
+- Pause.
+- Seek.
+- Playback speeds.
+- Background playback where supported.
+- Audio download.
+- Audio upload.
+- Voice bookmarks.
+- Voice-message search using authorized transcripts.
+- Audio reactions.
+- Audio replies.
+- Voice-message forwarding.
+- Multiple audio attachments.
+- Romantic audio letters.
+- Audio journal entries.
+- Audio memories.
+- Audio time capsules.
+- Voice widget playback shortcuts.
+
+Optional transcription must be local or explicitly authorized.
+
+Do not automatically send private recordings to third-party AI services.
+
+## 18. Media sharing
+
+Support:
+
+- Photographs.
+- Videos.
+- Short video notes.
+- GIFs.
+- Audio.
+- Documents.
+- Drawings.
+- Stickers.
+- Shared locations.
+- Calendar events.
+- Journal entries.
+- Memories.
+- Quiz results.
+- Shared goals.
+- Virtual gifts.
+
+Add:
+
+- Upload progress.
+- Cancel upload.
+- Resumable uploads.
+- Compression.
+- Thumbnails.
+- BlurHash or equivalent previews.
+- Media gallery.
+- Media search.
+- Favorites.
+- Download permissions.
+- Optional view-once content.
+- Optional disappearing messages.
+
+Explain that view-once media and disappearing messages cannot guarantee that recipients will not retain copies.
+
+Strip sensitive metadata, including EXIF GPS coordinates, before sharing unless the sender explicitly retains it.
+
+Remove or sanitize sensitive filenames and document metadata where technically appropriate.
+
+## 19. Emojis and stickers
+
+Create a comprehensive emoji system.
+
+Include:
+
+- Unicode emojis.
+- Emoji search.
+- Recently used emojis.
+- Favorites.
+- Emoji combinations.
+- Animated emojis.
+- Reaction shortcuts.
+- Custom emojis.
+- User-uploaded stickers.
+- Hand-drawn stickers.
+- Original romantic stickers.
+- Inside-joke stickers.
+- Personal avatar stickers.
+- Shared sticker packs.
+
+Example packs:
+
+- Dramatic Imane.
+- Sleeping Idriss.
+- Hungry couple.
+- Overthinking club.
+- Missing you.
+- Sending hugs.
+- Moroccan expressions.
+- Darija reactions.
+- Funny couple arguments.
+- Congratulations.
+- Good morning.
+- Goodnight.
+
+Keep humor affectionate and customizable.
+
+Use licensed or original bundled media. Make external GIF services optional and disclose their privacy implications.
+
+## 20. In-chat translation
+
+Support optional translation between:
+
+- English.
+- French.
+- Arabic.
+- Moroccan Darija.
+- Additional languages where feasible.
+
+Preserve the original message.
+
+Allow the recipient to request translation manually.
+
+Use local translation where practical.
+
+Do not send private messages to external translation services without explicit permission.
+
+## 21. Voice and video calling
+
+Implement:
+
+- Private audio calls.
+- Private video calls.
+- Incoming call notifications.
+- Accept and reject.
+- Missed calls.
+- Call history.
+- Microphone mute.
+- Camera enable and disable.
+- Camera switching.
+- Speaker selection.
+- Connection quality indication.
+- Reconnection.
+- Picture-in-picture where supported.
+- Optional screen sharing.
+
+Use WebRTC, secure signaling and STUN/TURN infrastructure.
+
+Never automatically record calls.
+
+Document actual relay, bandwidth and hosting costs.
+
+## 22. Shared link inbox
+
+Create a shared inbox for:
+
+- Instagram reels.
+- TikTok videos.
+- YouTube videos.
+- Podcasts.
+- Articles.
+- Recipes.
+- Products.
+- Songs.
+- Restaurants.
+- Travel ideas.
+- Websites.
+
+Support:
+
+- Categories.
+- Favorites.
+- Comments.
+- Reactions.
+- Watch-later status.
+- Tags.
+- Search.
+- Share extensions.
+
+Make link previews optional and fetch them through a privacy-preserving service with SSRF protection.
+
+Never automatically contact an external website using a user's device merely because the other partner sent a link.
+
+---
+
+# PART VI — REAL LOCATION AND LONG-DISTANCE CONNECTION
+
+## 23. Real GPS distance
+
+Calculate actual geographic distance between both partners using authorized device coordinates.
+
+Implement:
+
+- Haversine distance calculation.
+- Meters and kilometers.
+- Coordinate accuracy.
+- Last update.
+- Stale-data indication.
+- Location availability.
+- Approximate distance mode.
+- Distance-only mode.
+- Manual refresh.
+- Authorized background updates.
+- Road distance where routing data is available.
+- Estimated travel time.
+
+Never generate fake location values.
+
+Distinguish straight-line distance from driving distance.
+
+## 24. Shared interactive map
+
+Use OpenStreetMap-compatible data and an appropriate map provider.
+
+Allow:
+
+- Both partners' authorized locations.
+- Approximate or precise location.
+- Temporary location sharing.
+- Favorite places.
+- Meeting locations.
+- Shared destinations.
+- Halfway meeting suggestions.
+- Route previews.
+- Travel progress.
+- Authorized arrival notifications.
+- Shared travel ETA.
+- Personal and shared places.
+
+### Mandatory privacy controls
+
+Each partner independently controls:
+
+- Whether sharing is active.
+- Who receives the information.
+- Precision.
+- Duration.
+- Background permission.
+- Location retention.
+- Whether a map or only distance is visible.
+
+Provide:
+
+- Pause sharing.
+- Revoke immediately.
+- Sharing expiration.
+- Periodic consent reconfirmation.
+- Visible sharing status.
+- Access history for sensitive location records.
+
+Default to retaining only the latest authorized location.
+
+Never permit covert tracking, hidden background surveillance or bypassing device permissions.
+
+Do not send suspicion alerts when location sharing stops.
+
+## 25. Arrived safely check-in
+
+Create a voluntary check-in feature:
+
+- I've arrived.
+- I'm leaving.
+- I'm on my way.
+- I'm safe.
+- I'll be late.
+- I'm home.
+- Custom update.
+
+Allow optional temporary ETA sharing.
+
+Provide this feature as a privacy-friendly alternative to continuous location tracking.
+
+## 26. Time zones and time-aware experiences
+
+Use IANA time-zone identifiers.
+
+Support:
+
+- Each partner's local time.
+- Time-zone differences.
+- DST changes.
+- Morocco's changing UTC offsets.
+- Ramadan-related time changes using current time-zone data.
+- Suitable time-to-call windows.
+- Quiet hours per partner.
+- Shared calendar time zones.
+- Travel-related time-zone changes.
+
+Store event instants in UTC with the relevant source time zone when necessary.
+
+Allow both partners to choose a shared couple time zone.
+
+Use the configured couple time zone for daily questions, shared challenges and shared anniversaries.
+
+Use individual local time zones for personal habits and personal reminders.
+
+Document how streaks and daily boundaries work.
+
+Never hardcode Morocco as permanently UTC+1.
+
+---
+
+# PART VII — HEALTH, PERIOD AND EMOTIONAL CARE
+
+## 27. Imane's private menstrual cycle tracker
+
+Create a comprehensive menstrual tracking system inspired by Flo and Clue.
+
+Imane is the owner of her health data.
+
+### Tracking features
+
+- Period start date.
+- Period end date.
+- Cycle history.
+- Cycle duration.
+- Period duration.
+- Average cycle length.
+- Average period length.
+- Predicted next period.
+- Predicted menstrual phases.
+- Estimated ovulation.
+- Prediction uncertainty.
+- Irregular cycle support.
+- Calendar visualization.
+- Monthly and yearly summaries.
+- Correction of historical records.
+- Export.
+- Permanent deletion.
+
+### Symptom tracking
+
+Allow optional logging of:
+
+- Cramps.
+- Headaches.
+- Fatigue.
+- Bloating.
+- Back pain.
+- Acne.
+- Breast tenderness.
+- Appetite.
+- Sleep quality.
+- Stress.
+- Energy.
+- Mood.
+- Discomfort.
+- Flow intensity.
+- Personal notes.
+- Custom symptoms.
+
+### Partner-sharing settings
+
+Imane can independently decide whether Idriss receives:
+
+- Expected period dates.
+- General cycle phase.
+- Selected symptoms.
+- General wellness status.
+- Support requests.
+- Selected reminders.
+
+Do not give Idriss access to raw health records by default.
+
+### Support suggestions
+
+Offer respectful general suggestions:
+
+- Ask how she feels.
+- Listen.
+- Offer practical help.
+- Respect her request for space.
+- Send encouragement.
+- Offer her favorite food.
+- Help organize rest or daily activities.
+
+Never assume mood changes are caused by the menstrual cycle.
+
+Never create jokes or notifications that stereotype menstrual behavior.
+
+### Medical safety
+
+- Predictions must be clearly identified as estimates.
+- Do not present predicted ovulation as reliable contraception.
+- Do not diagnose medical conditions.
+- Do not recommend unverified treatment.
+- Provide an uncertainty indicator.
+- Use validated calculations where applicable.
+- Encourage professional medical advice when appropriate.
+
+Encrypt sensitive records and exclude them from ordinary analytics.
+
+## 28. Advanced mood tracker
+
+Support multiple simultaneous moods.
+
+Include:
+
+Happy, sad, angry, tired, excited, stressed, anxious, lonely, romantic, hungry, bored, motivated, relaxed, overwhelmed, confused, proud, peaceful, missing you, annoyed, energetic, sleepy, sick, worried, grateful and custom moods.
+
+Each update may contain:
+
+- Emoji.
+- Mood category.
+- Intensity.
+- Written explanation.
+- Photograph.
+- Voice recording.
+- Journal attachment.
+- Energy level.
+- Stress level.
+- Expiration.
+- Sharing preferences.
+
+### Emotional support status
+
+Allow users to select:
+
+- I need attention.
+- I need encouragement.
+- I need someone to listen.
+- I want some space.
+- I want to talk.
+- I want to play.
+- I need a hug.
+- I just wanted to share.
+- Everything is fine.
+
+### Mood analytics
+
+Provide:
+
+- Daily history.
+- Weekly trends.
+- Monthly mood calendar.
+- Energy trends.
+- Stress trends.
+- Personal emotional journal.
+- Shared check-ins.
+- Optional supportive reminders.
+
+Do not diagnose mental health conditions or infer relationship quality from moods.
+
+## 29. Relationship weather
+
+Create a playful optional mood display:
+
+- Sunny.
+- Partly cloudy.
+- Rainy.
+- Stormy.
+- Peaceful.
+- Rainbow.
+- Custom weather.
+
+Both partners manually describe how they feel.
+
+Do not generate relationship weather through automated chat analysis.
+
+## 30. Wellness and habit tracking
+
+Allow optional tracking of:
+
+- Water intake.
+- Sleep.
+- Exercise.
+- Steps.
+- Walking.
+- Reading.
+- Study hours.
+- Productivity.
+- Meditation.
+- Energy.
+- Personal goals.
+- Shared fitness challenges.
+- Custom habits.
+
+Support optional authorized integrations with Apple Health and Android Health Connect where available.
+
+Keep wellness data private unless intentionally shared.
+
+## 31. Emergency card
+
+Create an optional individually controlled emergency information card.
+
+Fields may include:
+
+- Blood type.
+- Allergies.
+- Medications.
+- Relevant medical information.
+- Emergency contacts.
+- Important instructions.
+
+Clearly identify manually entered and unverified information.
+
+Share only with explicit authorization.
+
+Never present the card as a replacement for medical records or emergency services.
+
+---
+
+# PART VIII — RELATIONSHIP DISCOVERY AND QUIZ ENGINE
+
+## 32. Ultimate progressive relationship adventure
+
+Create at least **1,500 original relationship questions across 50 chapters**, excluding additional daily questions.
+
+Generate a complete curated question bank.
+
+Do not create superficial variations of the same question.
+
+Everything must remain non-explicit and suitable for respectful relationship discovery.
+
+### Progressive unlocking rules
+
+- Only chapter one is initially available.
+- Future chapter titles, previews and questions remain hidden until unlocked.
+- Both partners must handle every required question in the current chapter.
+- The next chapter cannot become available before both complete the current chapter.
+- Answers remain hidden until both submit.
+- Progress is saved automatically.
+- Individual questions can be skipped without penalty.
+- Skips count as handled but do not affect similarity scores.
+- No direct URL or API bypass.
+- No unilateral chapter skipping.
+- If one partner pauses, provide a waiting screen.
+- Other application modules remain available while waiting.
+- Allow mutually agreed pauses without unlocking future chapters.
+
+Never pressure a partner to answer sensitive questions.
+
+### The 50 chapters
+
+1. Who's more likely to?
+2. How well do you know me?
+3. This or that.
+4. Childhood memories.
+5. Our personalities.
+6. Funny habits.
+7. Favorite things.
+8. Food and restaurants.
+9. Travel preferences.
+10. Love languages.
+11. Would you rather?
+12. Daily routines.
+13. Our fears.
+14. Our ambitions.
+15. Our dreams.
+16. Relationship expectations.
+17. Communication styles.
+18. Family traditions.
+19. Friendship and social life.
+20. Money habits.
+21. Career plans.
+22. Dream lifestyle.
+23. Our future home.
+24. Emotional understanding.
+25. Difficult situations.
+26. Random hilarious questions.
+27. Guess your partner.
+28. Things we never asked.
+29. Relationship court.
+30. Our values.
+31. Decision-making.
+32. Stress management.
+33. Favorite shared memories.
+34. Pet preferences.
+35. Entertainment preferences.
+36. Romantic preferences.
+37. Gift preferences.
+38. Personal boundaries.
+39. Trust and respect.
+40. Conflict resolution.
+41. Our perfect holiday.
+42. Impossible choices.
+43. Unpopular opinions.
+44. Personality predictions.
+45. Life priorities.
+46. Couple traditions.
+47. What makes us happy.
+48. Our dream future.
+49. Ultimate partner knowledge test.
+50. The grand finale.
+
+### Question formats
+
+- Multiple choice.
+- True or false.
+- Idriss, Imane, both or neither.
+- This or that.
+- Multi-select.
+- Preference ranking.
+- Numerical slider.
+- Emoji choice.
+- Written answer.
+- Audio answer.
+- Drawing answer.
+- Image selection.
+- Prediction.
+- Scenario-based decision.
+- Fill in the blank.
+- Optional timed challenges.
+- Blind answer comparison.
+- Matching preferences.
+
+Timed questions must have an accessible untimed alternative.
+
+### Example questions
+
+- Who is more stubborn?
+- Who is more dramatic?
+- Who apologizes first?
+- Who spends more time getting ready?
+- Who would get lost while using GPS?
+- Who would accidentally start an argument with a GPS?
+- Who overthinks a simple message?
+- Who is more likely to start a business?
+- Who would survive longer on a deserted island?
+- Who would become rich and spend everything in one week?
+- Who is better at keeping surprises?
+- Who would forget their passport?
+- Who would steal food from the other's plate?
+- Who is more likely to cry during a movie?
+- What is your partner's dream vacation?
+- What makes your partner feel appreciated?
+- What is your partner's biggest ambition?
+- What helps your partner relax?
+- What is something your partner wishes people understood?
+- What would your partner do with one million dollars?
+- What kind of home would your partner prefer?
+- Which personal habit would your partner like to improve?
+- What is your favorite shared memory?
+- What does a perfect day together look like?
+
+Generate many original questions beyond these examples.
+
+## 33. Question content architecture
+
+Each question must have:
+
+- Immutable question ID.
+- Chapter ID.
+- Question format.
+- Content version.
+- Answer-schema version.
+- Translation records.
+- Scoring category.
+- Scoring eligibility.
+- Optional dependency references.
+- Sensitivity classification.
+- Display order.
+- Publication status.
+
+Implement content versioning.
+
+Once a chapter has been scored:
+
+- Do not silently change its question set.
+- Do not silently recalculate historical results.
+- Preserve the scoring formula version.
+- Preserve original answer meanings.
+- Publish corrected versions appropriately.
+
+Add automated detection for duplicate questions, missing translations, inappropriate content and invalid answer schemas.
+
+## 34. Prediction dependency engine
+
+For prediction questions:
+
+- Capture the relevant partner's actual answer.
+- Capture the other partner's prediction independently.
+- Keep both hidden until eligible for reveal.
+- Compare predictions against actual answers.
+- Support answer dependencies.
+- Prevent circular dependencies.
+- Handle skipped ground-truth answers.
+- Preserve original prediction history.
+
+Do not let users revise predictions after seeing the answer.
+
+## 35. Similarity and comparison engine
+
+After each completed chapter, generate a detailed report.
+
+### Chapter report
+
+- Similarity percentage.
+- Number of eligible answers.
+- Matching answers.
+- Different answers.
+- Prediction accuracy.
+- Shared preferences.
+- Unexpected discoveries.
+- Side-by-side comparisons.
+- Suggested conversation topics.
+
+### Scoring rules
+
+Use deterministic, documented scoring methods.
+
+Categorical answers:
+
+- Exact match = 1.
+- Different answer = 0.
+
+Numerical scales:
+
+- Normalize absolute answer distance against the allowed range.
+
+Multiple selections:
+
+- Use Jaccard similarity or another documented appropriate method.
+
+Rankings:
+
+- Use an appropriate normalized rank agreement measure.
+
+Predictions:
+
+- Compare prediction with the partner's actual response.
+
+Open-ended answers:
+
+- Display for discussion.
+- Do not assign arbitrary emotional compatibility scores.
+
+Skipped questions:
+
+- Exclude from the denominator.
+
+Allow a user to answer a question while excluding it from scoring. Provide a separate sharing choice for whether the actual answer is revealed.
+
+Use a configurable minimum eligible-answer threshold. Default chapter reports should require at least five eligible answer pairs and at least 30% of the chapter's scorable items.
+
+If insufficient data exists, display "Not enough data for a meaningful comparison."
+
+Show scoring methodology, sample size and limitations.
+
+## 36. Final relationship report
+
+After completing all 50 chapters, unlock:
+
+- Overall answer similarity.
+- Personality preference similarity.
+- Lifestyle similarity.
+- Communication preferences.
+- Emotional support preferences.
+- Shared values.
+- Future vision alignment.
+- Financial preferences.
+- Travel preferences.
+- Love language preferences.
+- How well Idriss predicts Imane.
+- How well Imane predicts Idriss.
+- Top 25 similarities.
+- Top 25 interesting differences.
+- Complementary preferences.
+- Most surprising discoveries.
+- Suggested conversation topics.
+- Personalized shared activities.
+- Favorite shared memories.
+
+Use:
+
+- Radar charts.
+- Progress bars.
+- Comparison cards.
+- Bar charts.
+- Animated presentations.
+- Exportable reports.
+
+Similarity is not a scientific measurement of love, loyalty or relationship success.
+
+Differences should be treated as opportunities for understanding.
+
+## 37. Relationship court
+
+Create a funny courtroom-themed relationship game.
+
+Example accusations:
+
+- Taking too long to reply.
+- Starting unnecessary debates.
+- Stealing food.
+- Being overly dramatic.
+- Falling asleep during movies.
+- Overthinking.
+- Forgetting plans.
+
+Both partners can submit evidence, vote and receive playful verdicts.
+
+Never use real sensitive conflicts as entertainment without both partners' agreement.
+
+## 38. Daily relationship questions
+
+Generate at least 365 additional original daily questions.
+
+Reveal answers only after both partners respond or agree to release them.
+
+Include:
+
+- Meaningful discussions.
+- Funny prompts.
+- Personal growth.
+- Appreciation.
+- Childhood memories.
+- Future plans.
+- Shared interests.
+- Relationship reflections.
+
+Support optional reminders, archives and forgiving streaks.
+
+Never shame users for missing days.
+
+---
+
+# PART IX — JOURNALS AND MEMORIES
+
+## 39. Complete journaling platform
+
+Create:
+
+- Idriss's private journal.
+- Imane's private journal.
+- Shared couple journal.
+- Gratitude journal.
+- Emotional journal.
+- Dream journal.
+- Travel journal.
+- Daily life journal.
+- Study journal.
+- Personal growth journal.
+- Relationship memory journal.
+- Letters to the future.
+
+### Rich journal editor
+
+Support:
+
+- Rich text.
+- Headings.
+- Lists.
+- Checklists.
+- Emojis.
+- Stickers.
+- Fonts.
+- Themes.
+- Photographs.
+- Videos.
+- Voice recordings.
+- Audio attachments.
+- Handwriting.
+- Drawings.
+- Mood tags.
+- Custom tags.
+- Location, if authorized.
+- Date and time.
+- Weather, if authorized.
+
+### Privacy modes
+
+- Completely private.
+- Shared immediately.
+- Scheduled sharing.
+- Shared after both complete a prompt.
+- Shared with selected sections redacted.
+
+Private entries must not appear in the partner's search, analytics, notifications or real-time subscriptions.
+
+### Shared journaling
+
+Support:
+
+- Collaborative editing.
+- Individual contributions.
+- Comments.
+- Emoji reactions.
+- Voice comments.
+- Photographs.
+- Two perspectives on the same memory.
+- Version history.
+- Conflict resolution.
+- Offline drafts.
+
+### Organization
+
+- Calendar view.
+- Timeline.
+- Monthly archives.
+- Favorites.
+- Search.
+- Filters.
+- Drafts.
+- Trash.
+- PDF export.
+- Structured data export.
+- Optional reminders.
+
+## 40. Daily journal prompts
+
+Examples:
+
+- What made you smile today?
+- What are you grateful for?
+- What was today's best moment?
+- What would you like your partner to know?
+- What did you learn today?
+- What memory would you like to preserve?
+- What are you proud of?
+- What are you looking forward to?
+
+Generate an extensive curated prompt library.
+
+## 41. Hidden private vault
+
+Create an optional sensitive-content vault.
+
+Features:
+
+- Separate PIN or biometric access.
+- Automatic lock.
+- App-switcher preview blur where supported.
+- Exclusion from ordinary search.
+- Exclusion from Wrapped.
+- Private storage.
+- Screen-capture restrictions where supported.
+- Clipboard safeguards where supported.
+- Secure export and deletion.
+
+Explain platform limitations. Screen-capture restrictions cannot guarantee protection against every recording method.
+
+## 42. Relationship timeline
+
+Preserve:
+
+- First meeting.
+- First date.
+- Relationship start.
+- First photograph.
+- Trips.
+- Achievements.
+- Anniversaries.
+- Birthdays.
+- Funny stories.
+- Shared adventures.
+- Important conversations.
+- Personal milestones.
+
+Each timeline entry can include photographs, audio, video, journal links and comments.
+
+## 43. Private photo and video albums
+
+Features:
+
+- Shared albums.
+- Private albums.
+- Custom covers.
+- Captions.
+- Tags.
+- Reactions.
+- Comments.
+- Favorites.
+- Photo slideshows.
+- Video collections.
+- Search.
+- Date organization.
+- Memory maps.
+- On-this-day reminders.
+- Collages.
+- Digital scrapbooks.
+- Photo frames.
+- Photo booth.
+- Export.
+
+Use configurable storage quotas rather than falsely promising unlimited storage.
+
+## 44. Daily synchronized photograph ritual
+
+Create an optional daily BeReal-style ritual.
+
+- Both receive a coordinated photograph prompt.
+- Each uploads a photograph of their current moment.
+- Reveal photographs after both respond, when mutual reveal is enabled.
+- Add optional captions.
+- Allow late submissions.
+- Allow skipping without penalty.
+- Save selected photographs to a daily mosaic.
+
+Never access the camera automatically.
+
+## 45. Memory museum
+
+Create a virtual museum called **Museum of Us**.
+
+Include rooms for:
+
+- Our beginning.
+- Favorite photographs.
+- Funny moments.
+- Audio memories.
+- Love letters.
+- Trips.
+- Achievements.
+- Future dreams.
+- Important milestones.
+
+Allow users to decorate rooms and add selected shared content.
+
+## 46. Love map
+
+Create a map of meaningful places visited together.
+
+Each location can include:
+
+- Coordinates.
+- Photograph.
+- Date.
+- Description.
+- Journal.
+- Audio recording.
+- Favorite memory.
+
+Do not automatically convert live location histories into a memory map.
+
+Only add places intentionally selected by the users.
+
+## 47. Our story
+
+Generate an editable relationship biography using explicitly selected shared memories.
+
+Support:
+
+- Chronological story.
+- Chapter-based biography.
+- Photo biography.
+- Audio memories.
+- Annual relationship book.
+- Printable PDF photobook.
+- Digital yearbook.
+- Keepsake export.
+- Optional expiring QR-code links.
+
+Never include private data without explicit authorization.
+
+## 48. Memory games
+
+Generate quizzes from authorized shared memories.
+
+Examples:
+
+- When did this happen?
+- Where was this photograph taken?
+- Who said this?
+- Which trip was this?
+- Guess the year.
+- Guess the memory from a photograph.
+- Guess the audio recording.
+
+---
+
+# PART X — AFFECTION AND ROMANTIC RITUALS
+
+## 49. Instant affection
+
+Create quick actions:
+
+- Send a hug.
+- Send a kiss.
+- I miss you.
+- Thinking about you.
+- Good morning.
+- Goodnight.
+- I'm proud of you.
+- You can do it.
+- I'm here for you.
+- Thank you.
+- I appreciate you.
+- Send flowers.
+- Send coffee.
+- Send chocolate.
+- Send a heart.
+- Send a virtual gift.
+
+Each action may trigger:
+
+- Animation.
+- Haptic feedback.
+- Optional notification.
+- Widget update.
+- Reaction.
+- Personalized message.
+
+Cap optional XP rewards from affection gestures to avoid spam and artificial engagement.
+
+## 50. Interactive connection features
+
+Implement:
+
+- Collaborative drawing.
+- Real-time drawing board.
+- Drawing replay.
+- Touch-the-screen connection.
+- Digital hand-holding animation.
+- Heartbeat-themed animation.
+- Shared breathing exercises.
+- Shared focus timer.
+- Co-study sessions.
+- Shared Pomodoro timer.
+- Goodnight ritual.
+- Morning ritual.
+- Wake-me-up request.
+- Synchronized countdowns.
+- Optional synchronized alarms where supported.
+
+Clearly distinguish playful heartbeat animations from actual biometric measurements.
+
+## 51. Digital mailbox
+
+Create a customizable virtual mailbox.
+
+Users can send:
+
+- Letters.
+- Photographs.
+- Audio messages.
+- Drawings.
+- Stickers.
+- Gifts.
+- Surprise notes.
+- Scheduled messages.
+- Time capsules.
+
+Add:
+
+- Animated envelopes.
+- Mailbox decorations.
+- Opening animations.
+- Favorites.
+- Delivery history.
+- Optional notifications.
+
+## 52. Love letters
+
+Support:
+
+- Rich-text letters.
+- Audio letters.
+- Photographic letters.
+- Handwritten letters.
+- Custom stationery.
+- Digital envelopes.
+- Scheduled delivery.
+- Favorites.
+- Letter archive.
+
+## 53. Time capsules
+
+Support capsules containing:
+
+- Letters.
+- Audio.
+- Photographs.
+- Videos.
+- Predictions.
+- Future wishes.
+- Memories.
+
+Unlock on a selected date.
+
+Define:
+
+- Who owns each capsule.
+- Who may open it.
+- Whether both must confirm.
+- What happens if a device is offline.
+- How deletion works.
+- How time-zone changes affect display.
+
+Use server-authoritative unlock times.
+
+## 54. Future predictions
+
+Let both partners independently write predictions about:
+
+- Six months.
+- One year.
+- Five years.
+- Future careers.
+- Future trips.
+- Personal goals.
+- Shared milestones.
+
+Lock until the chosen future date.
+
+Allow private and shared predictions.
+
+## 55. Appreciation jar
+
+Allow both users to deposit:
+
+- Compliments.
+- Thank-you messages.
+- Appreciation notes.
+- Favorite memories.
+- Motivational messages.
+- Audio compliments.
+
+Provide random note selection and optional appreciation reminders.
+
+## 56. Love coupons
+
+Create redeemable playful invitations:
+
+- Choose tonight's movie.
+- Breakfast together.
+- Favorite dessert.
+- Surprise date.
+- Walk together.
+- Homemade dinner.
+- Game night.
+- Relaxing afternoon.
+- Long conversation.
+
+Coupons are invitations, never obligations.
+
+## 57. Inside-joke dictionary and couple traditions
+
+Create a shared dictionary containing:
+
+- Inside jokes.
+- Nicknames.
+- Funny expressions.
+- Invented words.
+- Darija expressions.
+- Origin stories.
+- Audio pronunciations.
+- Custom stickers.
+
+Create a tradition manager for recurring couple rituals, anniversaries and favorite shared activities.
+
+---
+
+# PART XI — ENTERTAINMENT AND MULTIPLAYER GAMES
+
+## 58. Complete multiplayer game center
+
+Implement fully functional two-player games.
+
+### Classic games
+
+- Tic-tac-toe.
+- Connect Four.
+- Chess.
+- Checkers.
+- Rock-paper-scissors.
+- Hangman.
+- Memory matching.
+- Word guessing.
+- Battleship.
+- Dots and boxes.
+- Sudoku competitions.
+
+### Creative games
+
+- Draw and guess.
+- Emoji guessing.
+- Guess the photograph.
+- Finish the sentence.
+- Story building.
+- Collaborative drawing.
+- Guess the object.
+- Guess the song using lawful audio sources.
+- Collaborative storytelling.
+
+### Relationship games
+
+- Couple trivia.
+- Guess your partner.
+- Relationship court.
+- Non-explicit truth or dare.
+- Would you rather?
+- Who knows whom better?
+- Two truths and a lie.
+- Partner predictions.
+- Compatibility challenges.
+- Spin the wheel.
+- Mystery questions.
+- Preference matching.
+
+### Multiplayer infrastructure
+
+- Live multiplayer.
+- Turn-based games.
+- Game invitations.
+- Reconnection.
+- Authoritative game state.
+- Move validation.
+- Game history.
+- Rematches.
+- Optional timers.
+- Accessible untimed mode.
+- Scoreboards.
+- Achievements.
+- Friendly tournaments.
+- Practice mode where appropriate.
+
+Never punish users for declining a game.
+
+## 59. Shared virtual pet
+
+Allow adoption of:
+
+- Cat.
+- Dog.
+- Rabbit.
+- Penguin.
+- Hamster.
+- Panda.
+- Fantasy creature.
+
+Features:
+
+- Custom name.
+- Appearance customization.
+- Feeding.
+- Playing.
+- Bathing.
+- Dressing.
+- Sleeping.
+- Growth.
+- Accessories.
+- Pet animations.
+- Pet room.
+- Pet diary.
+- Shared pet statistics.
+- Pet photographs.
+- Pet widget.
+- Seasonal outfits.
+
+Both partners care for the same virtual pet.
+
+The pet must never permanently die or emotionally punish the users for being unavailable.
+
+## 60. Virtual home
+
+Create a shared customizable digital apartment.
+
+Rooms:
+
+- Living room.
+- Bedroom decoration.
+- Kitchen.
+- Garden.
+- Game room.
+- Pet room.
+- Memory room.
+- Music room.
+
+Features:
+
+- Furniture.
+- Wallpapers.
+- Lighting.
+- Decorative objects.
+- Shared photographs.
+- Virtual plants.
+- Seasonal decorations.
+- Unlockable items.
+- Real-time collaborative editing.
+- Room presets.
+
+## 61. Shared garden
+
+Allow users to:
+
+- Plant flowers.
+- Grow virtual trees.
+- Water plants.
+- Decorate the garden.
+- Name plants.
+- Unlock seasonal plants.
+- Celebrate shared milestones with virtual flowers.
+
+Do not use guilt-based mechanics.
+
+## 62. Dream home builder
+
+Each partner independently designs their ideal future home.
+
+Compare:
+
+- Location.
+- Style.
+- Rooms.
+- Colors.
+- Furniture.
+- Garden.
+- Lifestyle preferences.
+- Approximate budget.
+
+Reveal common preferences after both submit.
+
+## 63. Virtual economy
+
+Implement:
+
+- XP.
+- Levels.
+- Virtual coins.
+- Reward inventory.
+- Furniture.
+- Sticker packs.
+- Pet accessories.
+- Avatar customization.
+- Unlockable decorations.
+- Seasonal rewards.
+- Mystery boxes.
+
+No real-money purchases.
+
+No gambling.
+
+No paid loot boxes.
+
+Maintain an auditable virtual-currency transaction ledger.
+
+## 64. Achievements
+
+Examples:
+
+- Mind Readers.
+- Comedy Duo.
+- Dream Team.
+- Memory Masters.
+- Future Architects.
+- Certified Overthinkers.
+- Journal Keepers.
+- Creative Couple.
+- Adventure Partners.
+- Pet Parents.
+- Puzzle Champions.
+- Movie Experts.
+- Food Explorers.
+- Grand Finale Champions.
+
+Reward participation without creating obligations.
+
+## 65. Daily missions
+
+Generate at least 365 optional original challenges.
+
+Examples:
+
+- Send an appreciation voice message.
+- Share a funny childhood memory.
+- Draw your partner.
+- Recommend a song.
+- Write three compliments.
+- Share a favorite photograph.
+- Plan an affordable date.
+- Play a game.
+- Create a shared journal entry.
+- Update your partner's widget.
+- Plan a dream holiday.
+- Complete a shared study session.
+
+Include weekly and monthly challenges.
+
+---
+
+# PART XII — DAILY LIFE AND SHARED ORGANIZATION
+
+## 66. Shared calendar
+
+Support:
+
+- Birthdays.
+- Anniversaries.
+- Dates.
+- Holidays.
+- Work.
+- Study.
+- Exams.
+- Appointments.
+- Trips.
+- Meetings.
+- Personal events.
+- Shared events.
+- Recurring events.
+- Reminders.
+
+Provide:
+
+- Daily view.
+- Weekly view.
+- Monthly view.
+- Agenda.
+- Event colors.
+- Availability comparison.
+- Suggested meeting times.
+- Invitations.
+- Google Calendar integration, if authorized.
+- Calendar import and export.
+- ICS support.
+
+Personal events can be marked private or shared as busy without revealing details.
+
+## 67. Moroccan and Islamic calendar support
+
+Include:
+
+- Gregorian calendar.
+- Hijri calendar.
+- Dual-calendar display.
+- Moroccan public holidays.
+- Ramadan mode.
+- Optional iftar and suhoor countdowns.
+- Ramadan-aware quiet hours.
+- Optional religious occasion reminders.
+
+Use reliable sources for relevant calendar information.
+
+Document differences between calculated and officially observed dates.
+
+Do not assume both users want religious features enabled.
+
+## 68. Countdown system
+
+Create customizable countdowns for:
+
+- Next meeting.
+- Anniversary.
+- Birthday.
+- Holiday.
+- Trip.
+- Exam.
+- Special surprise.
+- Personal goal.
+- Important milestone.
+
+Support:
+
+- Photographs.
+- Backgrounds.
+- Custom text.
+- Time zones.
+- Widgets.
+- Notifications.
+- Celebration animations.
+- Live Activities where supported.
+
+## 69. Shared tasks
+
+Implement:
+
+- Personal tasks.
+- Shared tasks.
+- Task assignment.
+- Priorities.
+- Due dates.
+- Checklists.
+- Recurring tasks.
+- Notes.
+- Attachments.
+- Reminders.
+- Shopping lists.
+- Completion history.
+- Collaborative editing.
+
+## 70. Shared notes and knowledge base
+
+Create a Notion-inspired shared knowledge space.
+
+Support:
+
+- Pages.
+- Nested pages.
+- Rich text.
+- Checklists.
+- Tables.
+- Links.
+- Photographs.
+- Attachments.
+- Tags.
+- Search.
+- Favorites.
+- Collaboration.
+- Version history.
+
+Examples:
+
+- Shared plans.
+- Addresses.
+- Clothing sizes.
+- Travel preparation.
+- Restaurant lists.
+- Gift ideas.
+- Useful information.
+
+Sensitive credentials and documents belong in the encrypted vault, not ordinary notes.
+
+## 71. Encrypted document vault
+
+Create an optional secure document repository.
+
+Support:
+
+- Passports.
+- IDs.
+- Travel tickets.
+- Insurance documents.
+- Important personal documents.
+- Certificates.
+- Reservations.
+- Expiry dates.
+- Renewal reminders.
+- Secure file preview.
+
+Implement:
+
+- Separate access controls.
+- Encryption.
+- Biometric or PIN protection.
+- Private and shared documents.
+- Access logs.
+- Download permissions.
+- Export.
+- Deletion.
+- Metadata protection.
+
+Use synthetic documents during testing.
+
+Never expose documents in regular search or Wrapped.
+
+## 72. Decision-making center
+
+Allow collaborative decisions through:
+
+- Pros and cons lists.
+- Polls.
+- Rankings.
+- Budget comparisons.
+- Preference matching.
+- Decision deadlines.
+- Shared comments.
+- Decision history.
+- Agreement versioning.
+
+Examples:
+
+- Where should we travel?
+- What should we eat?
+- Which movie should we watch?
+- Which apartment do we prefer?
+- Which activity fits our budget?
+
+## 73. Shared subscriptions tracker
+
+Track optionally shared:
+
+- Subscription name.
+- Price.
+- Currency.
+- Billing cycle.
+- Renewal date.
+- Payment responsibility.
+- Cancellation reminder.
+- Shared or individual status.
+
+Do not require bank connections.
+
+---
+
+# PART XIII — DATES, TRAVEL, FOOD AND FUTURE PLANNING
+
+## 74. Bucket list
+
+Create collaborative lists for:
+
+- Countries.
+- Cities.
+- Restaurants.
+- Movies.
+- Activities.
+- Adventures.
+- Dream purchases.
+- Career goals.
+- Educational goals.
+- Relationship milestones.
+- Shared experiences.
+
+Features:
+
+- Voting.
+- Priorities.
+- Deadlines.
+- Budgets.
+- Progress.
+- Photographs.
+- Completion.
+- Memory attachment.
+
+## 75. Date planner
+
+Create at least 500 original date ideas.
+
+Filter by:
+
+- Budget.
+- Time.
+- Location.
+- Weather.
+- Distance.
+- Indoor or outdoor.
+- Romantic.
+- Funny.
+- Relaxing.
+- Adventurous.
+- At home.
+- Long distance.
+
+Include affordable Moroccan date ideas.
+
+Features:
+
+- Random date generator.
+- Date voting.
+- Surprise planning.
+- Secret date ideas.
+- Budget.
+- Preparation checklist.
+- Calendar integration.
+- Post-date memory.
+- Date ratings.
+
+Use current external data only when available and authorized. Clearly label unavailable prices or location information.
+
+## 76. Swipe-to-match activities
+
+Create a private swipe-based matching game.
+
+Both partners independently swipe on:
+
+- Movies.
+- Food.
+- Restaurants.
+- Date ideas.
+- Travel destinations.
+- Activities.
+- Dream homes.
+- Gifts.
+
+When both like the same option, reveal a match.
+
+Do not expose rejected preferences unless explicitly requested.
+
+## 77. Movie and series center
+
+Implement:
+
+- Shared watchlist.
+- Movie preferences.
+- Genres.
+- Ratings.
+- Favorites.
+- Watched history.
+- Series tracking.
+- Seasons.
+- Episode progress.
+- Movie voting.
+- Swipe matching.
+- Watch-night planner.
+
+### Watch together
+
+Implement:
+
+- 3-2-1 synchronized countdown.
+- Shared playback timer.
+- Manual pause and resume coordination.
+- Optional supported playback integrations.
+
+Do not claim control over Netflix or other protected streaming services without an authorized integration.
+
+## 78. Music center
+
+Support:
+
+- Shared playlists.
+- Song recommendations.
+- Favorite songs.
+- Song dedications.
+- Songs associated with memories.
+- Playlist links.
+- Optional lawful music-service integrations.
+
+### Our Radio
+
+Create a private radio-inspired experience:
+
+- Song links.
+- Voice introductions.
+- Personal dedications.
+- Audio letters.
+- Shared episode lists.
+- Personalized playlists.
+
+Do not redistribute copyrighted music without permission.
+
+## 79. Food picker and meal planning
+
+Implement:
+
+- Favorite meals.
+- Restaurant preferences.
+- Cuisine preferences.
+- Swipe matching.
+- Random meal generator.
+- Shared recipes.
+- Cooking challenges.
+- Weekly meal plan.
+- Grocery list.
+- Automatically generated shopping lists from recipe ingredients.
+- Ingredient quantities.
+- Dietary preferences.
+
+Do not infer medical dietary restrictions.
+
+## 80. Travel planner
+
+Support:
+
+- Destination wishlist.
+- Itineraries.
+- Flights entered manually or through authorized services.
+- Accommodation planning.
+- Packing lists.
+- Travel budgets.
+- Attractions.
+- Travel countdowns.
+- Maps.
+- Travel journals.
+- Shared trip photographs.
+- Offline itineraries.
+- Travel document checklist.
+- Passport and visa preparation checklist.
+- Currency converter.
+- Phrasebook.
+- Trip mode.
+- Completed travel history.
+
+Visa information, exchange rates and travel requirements must be current, sourced and labeled with update dates.
+
+Do not present outdated visa guidance as authoritative.
+
+## 81. Shared finances
+
+Create an optional lightweight budgeting system.
+
+Include:
+
+- Shared savings goals.
+- Date budgets.
+- Travel budgets.
+- Expenses.
+- Expense categories.
+- Contributions.
+- Split expenses.
+- Budget visualization.
+- Monthly summaries.
+- Currency selection.
+- Moroccan dirham support.
+- Wishlists.
+
+Keep individual financial information private by default.
+
+Do not require access to bank accounts.
+
+## 82. Future vision board
+
+Create a collaborative visual board for:
+
+- Dream home.
+- Future careers.
+- Education.
+- Travel.
+- Lifestyle.
+- Financial goals.
+- Personal ambitions.
+- Shared plans.
+- Future milestones.
+
+Support images, notes, links, audio and deadlines.
+
+Allow individual and shared boards.
+
+## 83. Partner handbook
+
+Create an editable handbook for understanding each other.
+
+Fields include:
+
+- Favorite colors.
+- Favorite foods.
+- Favorite desserts.
+- Flowers.
+- Perfumes.
+- Music.
+- Movies.
+- Clothing sizes.
+- Gift preferences.
+- Hobbies.
+- Favorite places.
+- Dislikes.
+- Communication preferences.
+- Emotional support preferences.
+- Personal boundaries.
+- Important dates.
+- Dream experiences.
+
+Each person controls what they disclose.
+
+## 84. Gift planning
+
+Support:
+
+- Gift wishlists.
+- Secret gift ideas.
+- Budgets.
+- Upcoming occasions.
+- Favorite shops.
+- Gift history.
+- Surprise mode.
+- Gift reminders.
+
+Ensure the recipient cannot access secret gift plans.
+
+---
+
+# PART XIV — RELATIONSHIP SUPPORT AND ARTIFICIAL INTELLIGENCE
+
+## 85. Relationship support center
+
+Include:
+
+- Weekly relationship check-ins.
+- Monthly reflection.
+- Appreciation exercises.
+- Communication cards.
+- Shared problem-solving.
+- Emotional support requests.
+- Apology corner.
+- Personal boundaries.
+- Conflict reflection.
+- Relationship agreements.
+- Digital promises.
+- Goal reviews.
+
+Allow both partners to record preferences independently.
+
+Do not provide guilt-based or manipulative prompts.
+
+Do not attempt to decide which partner is right in a real conflict.
+
+## 86. Optional AI assistant
+
+Implement an optional privacy-preserving AI assistant for:
+
+- Conversation topics.
+- Date ideas.
+- Gift ideas.
+- Journal prompts.
+- Romantic non-explicit letters.
+- Poetry.
+- Funny challenges.
+- Personalized quizzes.
+- Travel inspiration.
+- Selected memory summaries.
+- Shared activity planning.
+- General supportive message suggestions.
+- Audio summaries of explicitly selected memories.
+
+Prefer local inference where practical.
+
+External processing must require explicit permission.
+
+Never automatically send:
+
+- Private conversations.
+- Private journals.
+- Period records.
+- Health information.
+- Precise locations.
+- Sensitive documents.
+- Audio recordings.
+
+Do not implement:
+
+- Automated jealousy detection.
+- Loyalty predictions.
+- Relationship survival scores.
+- Hidden sentiment monitoring.
+- Psychological diagnosis.
+- Automated alerts suggesting a partner is becoming distant.
+
+Provide a non-AI fallback for essential functionality.
+
+---
+
+# PART XV — ANALYTICS, NOTIFICATIONS AND REPORTS
+
+## 87. Relationship Wrapped
+
+Create weekly, monthly and yearly Spotify Wrapped-style presentations.
+
+Use real permitted activity events to show:
+
+- Relationship duration.
+- Questions answered.
+- Chapters completed.
+- Matching answers.
+- Prediction accuracy.
+- Games played.
+- Favorite games.
+- Memories shared.
+- Photographs shared.
+- Shared journals.
+- Voice messages exchanged.
+- Affection gestures.
+- Goals completed.
+- Dates completed.
+- Pet milestones.
+- Most-used emojis.
+- Favorite shared activities.
+- Most-used stickers.
+- Songs tracked through authorized app interactions.
+- Cities explicitly saved as shared memories.
+- Funniest authorized quiz results.
+- Achievements.
+
+Support:
+
+- Animated presentations.
+- Replay.
+- Image exports.
+- PDF reports.
+- Annual photobook.
+- Optional authorized audio summary.
+
+Avoid reporting on private journal content, health information, hidden vaults or private locations.
+
+## 88. Event ledger
+
+Implement the analytics event ledger during the foundation phase.
+
+Each permitted event should contain:
+
+- Event ID.
+- Event type.
+- Actor reference.
+- Workspace reference.
+- Timestamp.
+- Schema version.
+- Idempotency key.
+- Minimal permitted metadata.
+- Retention category.
+
+Do not store private message content or sensitive health records in the analytics ledger.
+
+Support deletion and anonymization obligations. Append-only architecture must not prevent authorized privacy deletion.
+
+## 89. Notification engine
+
+Support configurable notifications for:
+
+- Messages.
+- Audio messages.
+- Reactions.
+- Widget updates.
+- Mood updates.
+- Daily questions.
+- Chapter completion.
+- Game invitations.
+- Support requests.
+- Calendar events.
+- Birthdays.
+- Anniversaries.
+- Tasks.
+- Goals.
+- Time capsules.
+- Pet activities.
+- Scheduled messages.
+- Optional period reminders.
+- Optional location arrivals.
+- Photograph rituals.
+- Focus sessions.
+
+### Notification controls
+
+- Quiet hours.
+- Per-category preferences.
+- Bundling.
+- Daily digest.
+- Optional notification sounds.
+- Vibration.
+- Actionable replies.
+- Quick reactions.
+- Badge synchronization.
+- Notification history.
+- Mute.
+- Snooze.
+- Frequency limits.
+
+Default to no sensitive medical or location details on lock screens.
+
+Implement a configurable notification-fatigue budget for nonessential reminders, without suppressing explicitly requested important messages.
+
+Do not optimize notifications for compulsive engagement.
+
+---
+
+# PART XVI — MULTILINGUAL ARCHITECTURE
+
+## 90. Language support
+
+Support:
+
+- English.
+- French.
+- Arabic.
+- Moroccan Darija.
+
+Implement localization infrastructure from Phase 1.
+
+Requirements:
+
+- Full internationalization.
+- RTL.
+- Pluralization.
+- Localized dates.
+- Currency formatting.
+- Localized notifications.
+- Translated question bank.
+- Independent language settings.
+- Translation fallbacks.
+- Language completeness checks.
+
+Preserve the original language of user-generated content.
+
+## 91. Moroccan Darija search
+
+Implement search normalization for:
+
+- Arabic spelling variants.
+- Darija spelling variations.
+- Arabizi.
+- Latin-script transliteration.
+- Common numeric substitutions.
+
+Examples:
+
+- 3afak.
+- Bzaf.
+- Labas.
+- Arabic-script equivalents.
+
+Use fuzzy matching and appropriate language-aware normalization.
+
+Avoid altering stored original messages.
+
+Support private client-side search indexes for encrypted messages where applicable.
+
+---
+
+# PART XVII — TECHNICAL ARCHITECTURE
+
+## 92. Recommended technology stack
+
+Use a maintainable open-source-first stack.
+
+### Mobile
+
+- React Native.
+- Expo.
+- TypeScript.
+- Expo Router.
+- NativeWind or equivalent.
+- React Native Reanimated.
+- React Native Skia.
+- Expo-compatible audio and media modules.
+- Native modules for widgets and background capabilities.
+
+### Web
+
+- Next.js.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Responsive PWA.
+- Service worker.
+- Offline caching where safe.
+
+### Backend
+
+- PostgreSQL.
+- Supabase or a compatible self-hosted alternative.
+- Established authentication.
+- Row-level security.
+- Real-time subscriptions.
+- Private object storage.
+- Background jobs.
+- Secure server APIs.
+
+### Local storage
+
+Use SQLite on mobile and an appropriate browser-local persistence mechanism on web.
+
+Evaluate an established synchronization layer if it materially reduces complexity.
+
+Do not introduce several competing local database systems without justification.
+
+### Communication
+
+- WebRTC.
+- Secure signaling.
+- STUN/TURN.
+- WebSocket or database-backed realtime.
+
+### Maps
+
+- MapLibre.
+- OpenStreetMap data.
+- Suitable tile provider.
+- OSRM or an alternative routing engine.
+
+### Testing and operations
+
+- Playwright.
+- Maestro or equivalent.
+- Unit and integration testing tools.
+- GitHub Actions or equivalent CI.
+- GlitchTip or another privacy-conscious error monitoring solution.
+- Docker where useful.
+
+Before implementation, verify current dependency compatibility, maintenance status, licenses and platform support.
+
+Do not blindly install outdated packages.
+
+## 93. Repository structure
+
+Use a modular monorepo where appropriate.
+
+Suggested structure:
+
+- `apps/mobile`
+- `apps/web`
+- `packages/ui`
+- `packages/design-system`
+- `packages/types`
+- `packages/database`
+- `packages/auth`
+- `packages/security`
+- `packages/permissions`
+- `packages/sync`
+- `packages/crypto`
+- `packages/analytics`
+- `packages/quiz-engine`
+- `packages/game-engine`
+- `packages/i18n`
+- `packages/content`
+- `packages/widgets`
+- `packages/notifications`
+- `packages/testing`
+- `supabase/migrations`
+- `supabase/seed`
+- `docs`
+- `tests`
+- `scripts`
+- `infra`
+
+Share business logic without forcing mobile and web interfaces into unsuitable abstractions.
+
+## 94. Offline-first architecture
+
+Design offline functionality from the beginning.
+
+Implement:
+
+- Local database.
+- Outbox.
+- Sync cursor.
+- Idempotency.
+- Version numbers.
+- Retry policies.
+- Exponential backoff.
+- Conflict resolution.
+- Tombstones.
+- Resumable uploads.
+- Reconnection.
+- Local drafts.
+- Pending-state indicators.
+- Last synchronization time.
+- Duplicate prevention.
+
+Use deterministic conflict handling appropriate to each resource.
+
+Examples:
+
+- Messages: append-only ordering with stable IDs.
+- Widgets: versioned revisions.
+- Journals: conflict-aware editing.
+- Game moves: server-authoritative validation.
+- Calendar events: version checks.
+- Privacy settings: server-authoritative revocation.
+
+Sensitive offline data must be encrypted where supported.
+
+Do not continue displaying cached sensitive data after a known access revocation. Document the limits of revocation for data previously downloaded to offline devices.
+
+## 95. Real-time synchronization
+
+Synchronize all authorized shared changes:
+
+- Messages.
+- Voice notes.
+- Reactions.
+- Photographs.
+- Widgets.
+- Mood.
+- Status.
+- Authorized locations.
+- Shared cycle summaries.
+- Quiz progress.
+- Chapter unlocking.
+- Game moves.
+- Pet activities.
+- Virtual rooms.
+- Shared journals.
+- Calendar.
+- Tasks.
+- Memories.
+- Goals.
+- Achievements.
+
+Handle:
+
+- Duplicate events.
+- Event ordering.
+- Concurrent updates.
+- Disconnects.
+- Reconnection.
+- Stale clients.
+- Expired sessions.
+- Failed uploads.
+- Permission revocation.
+
+Never broadcast sensitive records through unrestricted real-time channels.
+
+Persist important state before broadcasting changes.
+
+## 96. Encryption architecture
+
+Make the encryption decision during Phase 1.
+
+### Target
+
+Use established, reviewed cryptographic protocols for end-to-end encrypted messaging when a suitable implementation is available.
+
+Do not invent cryptographic algorithms.
+
+Define:
+
+- Device identity.
+- Key generation.
+- Key distribution.
+- Key verification.
+- Device enrollment.
+- Device revocation.
+- Key rotation.
+- Encrypted attachments.
+- Encrypted backups.
+- Recovery.
+- Multi-device synchronization.
+
+### Compatibility requirements
+
+If message bodies are end-to-end encrypted:
+
+- Conversation search must run client-side.
+- Private transcripts must be generated locally or explicitly exported.
+- Wrapped must use permitted metadata.
+- AI summaries must use content explicitly selected by users.
+- Server-side services must not pretend to read encrypted content.
+
+Recovery must not introduce an undisclosed administrator backdoor.
+
+Until verified end-to-end encryption exists, clearly describe the actual protection provided by the application.
+
+Do not advertise E2EE prematurely.
+
+---
+
+# PART XVIII — DATABASE AND DATA OWNERSHIP
+
+## 97. Database architecture
+
+Design normalized database structures for all modules.
+
+### Identity and security
+
+- Users.
+- Profiles.
+- Couples.
+- Couple memberships.
+- Invitations.
+- Devices.
+- Sessions.
+- Recovery configurations.
+- Consent records.
+- Permission grants.
+- Privacy settings.
+- Security events.
+- Sensitive-access logs.
+- Encryption metadata.
+
+### Communication
+
+- Conversations.
+- Messages.
+- Message attachments.
+- Voice recordings.
+- Message reactions.
+- Message edits.
+- Read receipts.
+- Scheduled messages.
+- Message bookmarks.
+- Chat polls.
+- Stickers.
+- Sticker packs.
+- Calls.
+- Shared links.
+
+### Widgets and presence
+
+- Widgets.
+- Widget elements.
+- Widget revisions.
+- Widget reactions.
+- Widget assignments.
+- Locations.
+- Location grants.
+- Arrival check-ins.
+- Mood updates.
+- Mood history.
+- Status updates.
+- Focus sessions.
+
+### Health
+
+- Period logs.
+- Cycle predictions.
+- Symptoms.
+- Wellness logs.
+- Health sharing permissions.
+- Emergency cards.
+- Habits.
+- Habit entries.
+
+### Relationship discovery
+
+- Chapters.
+- Questions.
+- Question translations.
+- Content versions.
+- Question dependencies.
+- Answers.
+- Predictions.
+- Quiz progress.
+- Chapter results.
+- Similarity reports.
+- Scoring versions.
+- Daily questions.
+- Daily challenges.
+
+### Journals and memories
+
+- Journals.
+- Journal entries.
+- Journal revisions.
+- Journal attachments.
+- Journal comments.
+- Memories.
+- Timeline events.
+- Photo albums.
+- Media assets.
+- Love map places.
+- Photograph rituals.
+- Letters.
+- Time capsules.
+- Appreciation notes.
+- Love coupons.
+- Traditions.
+- Inside-joke dictionary.
+
+### Entertainment
+
+- Games.
+- Game sessions.
+- Game participants.
+- Game moves.
+- Game results.
+- Achievements.
+- XP events.
+- Virtual currency transactions.
+- Pets.
+- Pet inventories.
+- Pet activities.
+- Virtual rooms.
+- Furniture.
+- Gardens.
+- Virtual gifts.
+
+### Planning
+
+- Calendar events.
+- Countdowns.
+- Tasks.
+- Shared notes.
+- Notes revisions.
+- Goals.
+- Bucket lists.
+- Date ideas.
+- Date plans.
+- Trips.
+- Itinerary entries.
+- Packing lists.
+- Expenses.
+- Savings goals.
+- Subscriptions.
+- Movies.
+- Series.
+- Episodes.
+- Music links.
+- Recipes.
+- Meal plans.
+- Grocery lists.
+- Gift wishlists.
+- Partner preferences.
+- Vision boards.
+- Decisions.
+- Agreements.
+- Vault documents.
+
+### System
+
+- Notifications.
+- Notification preferences.
+- Notification deliveries.
+- Analytics events.
+- Wrapped reports.
+- Feature flags.
+- Sync outbox records where needed.
+- Background jobs.
+- Data export requests.
+- Data deletion requests.
+- Audit events.
+
+Add:
+
+- Primary keys.
+- Foreign keys.
+- Constraints.
+- Unique indexes.
+- Performance indexes.
+- Creation timestamps.
+- Update timestamps.
+- Ownership references.
+- Workspace references.
+- Version fields.
+- Appropriate retention metadata.
+
+Generate ER diagrams and migration files.
+
+## 98. Data ownership model
+
+Classify every resource as:
+
+1. Individually owned private data.
+2. Individually owned voluntarily shared data.
+3. Jointly created data.
+4. System-generated permitted metadata.
+
+Define clear rules for:
+
+- Delete for me.
+- Delete for both.
+- Revoking shared access.
+- Shared entry editing.
+- Shared photograph deletion.
+- Export rights.
+- Account deletion.
+- Workspace dissolution.
+- Backup retention.
+- Legal retention where applicable.
+
+For joint records, preserve independently authored contributions according to the documented ownership policy.
+
+Do not allow one partner to export the other's private records.
+
+Define behavior for account separation without treating it as misconduct.
+
+## 99. Consent and permission engine
+
+Create centralized access-control logic.
+
+Every sensitive permission should include:
+
+- Owner.
+- Recipient.
+- Data category.
+- Permission scope.
+- Precision where relevant.
+- Creation time.
+- Expiration.
+- Revocation status.
+- Consent version.
+- Consent history.
+
+Require explicit permission for:
+
+- GPS.
+- Background location.
+- Health information.
+- Private journals.
+- Private photographs.
+- Vault documents.
+- Private financial information.
+- AI processing.
+- External translation.
+- External integrations.
+
+Provide periodic optional reconfirmation of continuing sensitive sharing.
+
+## 100. User-facing access history
+
+Create a privacy dashboard showing meaningful sensitive-data access.
+
+Examples:
+
+- Authorized cycle summary viewed.
+- Shared document accessed.
+- Sensitive export created.
+- Location sharing activated.
+- Location permission revoked.
+- New device enrolled.
+
+Record actual events where technically measurable. Distinguish a server retrieval from confirmed human viewing.
+
+Do not create misleading or intrusive partner activity surveillance.
+
+---
+
+# PART XIX — SECURITY, PRIVACY AND LEGAL REQUIREMENTS
+
+## 101. Security controls
+
+Implement:
+
+- HTTPS.
+- Established password hashing.
+- Secure authentication.
+- Row-level security.
+- Server-side authorization.
+- Input validation.
+- Output encoding.
+- Rate limiting.
+- Secure session cookies where applicable.
+- Secure token storage.
+- Private object storage.
+- Short-lived authorized media URLs.
+- Encryption in transit.
+- Encryption at rest.
+- Additional application-level encryption for highly sensitive records where justified.
+- Secrets management.
+- Key rotation.
+- Device revocation.
+- Secure backup.
+- Secure recovery.
+- File validation.
+- Media upload limits.
+- Malware scanning where available.
+- Dependency scanning.
+- Security headers.
+- API abuse prevention.
+
+Protect against:
+
+- IDOR.
+- Broken access control.
+- XSS.
+- CSRF.
+- SQL injection.
+- SSRF.
+- Unauthorized file downloads.
+- Session theft.
+- Token leakage.
+- Race conditions.
+- Unsafe file uploads.
+- Unauthorized subscription access.
+
+## 102. Threat modeling
+
+Create a formal threat model.
+
+Include risks involving:
+
+- Unauthorized external access.
+- Stolen devices.
+- Compromised credentials.
+- Compromised sessions.
+- One partner accessing the other's private records.
+- Malicious file uploads.
+- Third-party service compromise.
+- Metadata leakage.
+- Notification leakage.
+- Backups.
+- Logs.
+- Browser caches.
+- Shared links.
+- Location privacy.
+- Health privacy.
+- Key recovery.
+
+Use established threat-modeling practices such as STRIDE where useful.
+
+## 103. Legal and regulatory considerations
+
+Assess applicability of:
+
+- Moroccan Law 09-08.
+- CNDP requirements.
+- GDPR, where applicable.
+- Special-category health information.
+- International data transfers.
+- Data residency.
+- App Store privacy disclosures.
+- Google Play Data Safety disclosures.
+- Encryption export requirements.
+- Third-party licenses.
+- Map attribution.
+- Fonts.
+- Audio.
+- Sticker assets.
+- Game libraries.
+- Wordlists.
+
+Do not assume that every commercial regulatory obligation automatically applies to a strictly private two-person household application.
+
+Document the actual deployment model, applicable obligations and any uncertainties requiring legal advice.
+
+## 104. Data retention and deletion
+
+Implement:
+
+- Configurable retention periods.
+- Trash with documented retention.
+- Permanent deletion.
+- Orphaned-media cleanup.
+- Backup expiration.
+- Export.
+- Account deletion.
+- Consent revocation.
+- Private data removal.
+- Audit-log retention policies.
+
+Ensure deletion requirements are reflected in local caches, servers and future backup expiration.
+
+Explain any technical limits to deleting copies previously downloaded by recipients.
+
+## 105. Development data isolation
+
+Never use real private relationship data in:
+
+- Development.
+- Staging.
+- Automated tests.
+- Demonstrations.
+- Error screenshots.
+- CI pipelines.
+
+Create synthetic test accounts and fictional datasets.
+
+Scrub personal information from logs and error-monitoring services.
+
+---
+
+# PART XX — PERFORMANCE AND QUALITY ENGINEERING
+
+## 106. Measurable non-functional requirements
+
+Use the following initial engineering targets, subject to measurement and documented adjustment.
+
+| Metric | Initial target |
+|---|---|
+| Online message delivery p95 | Under 1 second under healthy test-network conditions |
+| In-app widget synchronization p95 | Under 2 seconds under healthy test-network conditions |
+| Ordinary API response p95 | Under 500 ms, excluding heavy processing and external services |
+| Cached cold start | Under 3 seconds on representative supported devices |
+| Core accessibility | WCAG 2.2 AA target |
+| Monthly backend availability | 99.5% initial operational objective |
+| Backup recovery point | 24 hours or better |
+| Recovery time objective | 4 hours or better |
+| Standard image upload | Configurable, initial 20 MB limit |
+| Video upload | Configurable, initial 100 MB limit |
+| Audio upload | Configurable, initial 25 MB limit |
+| Storage allocation | Configurable based on actual hosting capacity |
+
+These are engineering targets, not guaranteed service-level agreements.
+
+Native widget refresh timing is controlled partly by operating systems and must be measured separately.
+
+Create an explicit supported device, browser and OS-version matrix.
+
+## 107. Testing strategy
+
+### Unit tests
+
+Test:
+
+- Similarity formulas.
+- Question dependencies.
+- Distance calculations.
+- Period calculations.
+- Time zones.
+- Countdown calculations.
+- Game rules.
+- XP calculations.
+- Notification limits.
+- Date handling.
+
+### Integration tests
+
+Test:
+
+- Authentication.
+- Pairing.
+- Permissions.
+- Database constraints.
+- Row-level security.
+- Message delivery.
+- Audio uploads.
+- Widget revisions.
+- Location consent.
+- Health permissions.
+- Quiz unlocking.
+- Journal privacy.
+- Calendar synchronization.
+- Notifications.
+- Exports.
+- Deletions.
+
+### End-to-end tests
+
+Simulate both partners using separate devices.
+
+Required scenarios:
+
+- Idriss sends a voice message and Imane receives it.
+- Imane edits a widget and Idriss receives the update.
+- One partner finishes a quiz chapter first.
+- Answers remain inaccessible before reveal.
+- Both complete a chapter and the next chapter appears.
+- Location permission is revoked.
+- Sensitive cycle information becomes inaccessible.
+- Private journal entries remain inaccessible.
+- An offline message synchronizes after reconnection.
+- A multiplayer game resumes correctly.
+- A device is revoked.
+- A backup is restored.
+
+### Negative security tests
+
+Create a matrix of every private resource against unauthorized requests by the other account.
+
+Test:
+
+- Modified IDs.
+- Direct URLs.
+- Unauthorized API calls.
+- Unauthorized real-time channels.
+- Expired links.
+- Revoked consent.
+- Unauthorized exports.
+- Cache leakage.
+- Notification leakage.
+
+Make critical RLS tests a mandatory CI gate.
+
+### Additional quality tests
+
+- Slow network.
+- Airplane mode.
+- Interrupted uploads.
+- Flaky connectivity.
+- Concurrent changes.
+- Time-zone transitions.
+- Morocco DST changes.
+- RTL pseudo-locales.
+- Accessibility automation.
+- Visual regression.
+- Migration tests.
+- Backup-restore drills.
+- Translation completeness.
+- Question duplication detection.
+- Non-explicit content validation.
+- Game-state integrity.
+
+## 108. Observability and operations
+
+Implement:
+
+- Health checks.
+- Structured logs.
+- PII scrubbing.
+- Privacy-conscious error monitoring.
+- Basic metrics.
+- Background job monitoring.
+- Storage monitoring.
+- Feature flags.
+- Migration rollback planning.
+- Secret rotation.
+- Backup automation.
+- Restore verification.
+- Orphan cleanup.
+- Operational runbooks.
+
+Do not expose sensitive records in logs or analytics platforms.
+
+---
+
+# PART XXI — DEPLOYMENT AND COST OPTIMIZATION
+
+## 109. Distribution strategy
+
+Prioritize realistic distribution for two users.
+
+### Android
+
+- Installable APK.
+- Documented signing.
+- Secure update process.
+- Optional private Play distribution.
+
+### Web
+
+- Responsive website.
+- Installable PWA.
+- HTTPS.
+- Offline functionality where supported.
+- Document native capability limitations.
+
+### iOS
+
+Evaluate available options:
+
+- PWA.
+- TestFlight.
+- Appropriate private or unlisted distribution.
+- Other officially supported installation methods.
+
+Verify current Apple Developer costs, TestFlight expiration rules and distribution eligibility before choosing a path.
+
+Do not assume permanent free native iOS distribution.
+
+## 110. Free and open-source preference
+
+Prefer:
+
+- Open-source libraries.
+- PostgreSQL.
+- Supabase free tier where sufficient.
+- Self-hosted alternatives.
+- OpenStreetMap data.
+- Open-source routing.
+- Local processing.
+- Efficient storage.
+- Free deployment tiers where suitable.
+
+Avoid unnecessary subscriptions.
+
+Document actual costs for:
+
+- Hosting.
+- Database.
+- File storage.
+- Backups.
+- Map tiles.
+- TURN relays.
+- Push notification infrastructure.
+- iOS distribution.
+- External AI.
+- Transcription.
+- Domain.
+- Traffic.
+
+Do not promise that every advanced feature will remain free forever.
+
+## 111. Deployment deliverables
+
+Provide:
+
+- Local setup instructions.
+- Environment variable examples.
+- Docker configuration where useful.
+- Database migrations.
+- Synthetic seed data.
+- Backend deployment.
+- Web deployment.
+- Android APK build instructions.
+- iOS build instructions.
+- Native widget configuration.
+- Push notification configuration.
+- Storage configuration.
+- HTTPS setup.
+- Backup and restore.
+- Update process.
+- Cost estimates.
+- Troubleshooting guide.
+
+---
+
+# PART XXII — IMPLEMENTATION ROADMAP
+
+## 112. Phase 0 — Working vertical slice
+
+Before attempting the complete feature catalogue, create a minimal end-to-end working application.
+
+Deliver:
+
+- Secure authentication.
+- Two initial accounts.
+- Couple pairing.
+- Onboarding.
+- Consent controls.
+- Basic profiles.
+- Basic chat.
+- One functioning editable partner widget.
+- Basic dashboard.
+- Persistent backend.
+- Two-device synchronization.
+- Initial deployment path.
+
+Verify it with two separate test sessions.
+
+The purpose is to prove the architecture before building dozens of modules.
+
+## 113. Phase 1 — Architecture foundation
+
+Implement:
+
+- Monorepo.
+- Design system.
+- Database architecture.
+- Authentication.
+- Permission engine.
+- Consent matrix.
+- Threat model.
+- Data ownership rules.
+- Encryption architecture decision.
+- Local database.
+- Offline synchronization.
+- Event ledger.
+- Internationalization.
+- RTL support.
+- Time-zone architecture.
+- Feature flags.
+- Testing infrastructure.
+- CI/CD.
+- Core navigation.
+- Simple, Standard and Universe modes.
+
+These are foundational requirements, not features to retrofit later.
+
+## 114. Phase 2 — Daily connection
+
+Implement:
+
+- Advanced chat.
+- Audio recording.
+- Audio sending.
+- Emojis.
+- Stickers.
+- Media sharing.
+- Metadata stripping.
+- Compression.
+- Live widgets.
+- Mood.
+- Availability.
+- GPS distance.
+- Location permissions.
+- Arrived safely.
+- Period tracker.
+- Support requests.
+- Notifications.
+- Daily photograph ritual.
+
+## 115. Phase 3 — Relationship discovery
+
+Implement:
+
+- 50 progressive chapters.
+- 1,500 questions.
+- Question versioning.
+- Predictions.
+- Answer dependency engine.
+- Answer privacy.
+- Similarity reports.
+- Daily questions.
+- Relationship court.
+- Achievements.
+- Daily challenges.
+
+## 116. Phase 4 — Memories and journals
+
+Implement:
+
+- Private journals.
+- Shared journals.
+- Audio journals.
+- Photographs.
+- Memory timeline.
+- Love map.
+- Letters.
+- Time capsules.
+- Appreciation jar.
+- Digital mailbox.
+- Inside-joke dictionary.
+- Memory museum.
+- Photobook exports.
+
+## 117. Phase 5 — Practical daily life
+
+Implement:
+
+- Calendar.
+- Countdowns.
+- Notes.
+- Tasks.
+- Shared planning.
+- Grocery lists.
+- Meal planning.
+- Movie and series tracking.
+- Gift wishlists.
+- Partner handbook.
+- Shared links.
+- Decision center.
+- Focus sessions.
+- Document vault.
+- Emergency card.
+- Subscription tracker.
+
+## 118. Phase 6 — Entertainment
+
+Implement:
+
+- Multiplayer games.
+- Virtual pet.
+- Virtual home.
+- Shared garden.
+- Dream home builder.
+- Virtual economy.
+- Creative challenges.
+- Interactive affection.
+- Drawing replay.
+- Swipe-to-match games.
+
+## 119. Phase 7 — Advanced platform
+
+Implement:
+
+- Native widgets.
+- Interactive home-screen widgets.
+- Live Activities.
+- Android ongoing activities.
+- Apple Watch.
+- Wear OS.
+- Voice and video calls.
+- Optional AI.
+- Translation.
+- Travel.
+- Shared finances.
+- Wellness integrations.
+- Our Radio.
+- Advanced future planning.
+- Full Relationship Wrapped.
+
+## 120. Phase 8 — Production readiness
+
+Complete:
+
+- Security audit.
+- Performance optimization.
+- Accessibility audit.
+- Full automated testing.
+- Backup and restore verification.
+- Privacy validation.
+- Documentation.
+- Distribution verification.
+- Cost optimization.
+- Bug fixing.
+- Release packaging.
+
+Security and quality work must also occur throughout earlier phases.
+
+## 121. Deferred feature policy
+
+Maintain `DEFERRED.md`.
+
+Advanced modules may be deferred because of:
+
+- Technical dependencies.
+- Platform limitations.
+- Cost.
+- Security requirements.
+- Development complexity.
+- Lack of an authorized external API.
+
+Do not remove them from the overall product specification.
+
+Document:
+
+- Reason.
+- Dependencies.
+- Proposed implementation.
+- Acceptance criteria.
+- Current status.
+- Conditions required to resume.
+
+Do not display unfinished modules as functional.
+
+---
+
+# PART XXIII — MANDATORY DOCUMENTATION
+
+## 122. Required project files
+
+Create and maintain:
+
+- `README.md`
+- `AGENTS.md`
+- `PRODUCT_REQUIREMENTS.md`
+- `FEATURES.md`
+- `ARCHITECTURE.md`
+- `ROADMAP.md`
+- `BACKLOG.md`
+- `DATABASE.md`
+- `API.md`
+- `SECURITY.md`
+- `PRIVACY.md`
+- `THREAT_MODEL.md`
+- `CONSENT_MATRIX.md`
+- `DATA_MAP.md`
+- `DATA_OWNERSHIP.md`
+- `ENCRYPTION.md`
+- `SYNC_ARCHITECTURE.md`
+- `DESIGN_SYSTEM.md`
+- `I18N.md`
+- `CONTENT_GUIDE.md`
+- `SCORING.md`
+- `TESTING.md`
+- `DEPLOYMENT.md`
+- `COST_ESTIMATES.md`
+- `LIMITATIONS.md`
+- `RUNBOOK.md`
+- `BACKUP_RECOVERY.md`
+- `LICENSES.md`
+- `USER_GUIDE.md`
+- `DEFERRED.md`
+- `CHANGELOG.md`
+- `IMPLEMENTATION_STATUS.md`
+- `DECISIONS/`
+
+Create architecture decision records for important technical decisions.
+
+## 123. Feature traceability
+
+Assign each requirement a stable feature ID.
+
+Maintain a feature matrix containing:
+
+- Feature ID.
+- Description.
+- Priority.
+- Dependencies.
+- Development phase.
+- Implementation status.
+- Test coverage.
+- Platform support.
+- Privacy requirements.
+- Acceptance criteria.
+- Known limitations.
+
+Statuses:
+
+- Planned.
+- In progress.
+- Implemented.
+- Tested.
+- Blocked.
+- Deferred.
+
+Never mark a feature complete merely because a UI exists.
+
+---
+
+# PART XXIV — FINAL ACCEPTANCE CRITERIA
+
+## 124. Functional completion
+
+The complete project must ultimately support:
+
+- Two secure accounts.
+- Pairing and onboarding.
+- Real-time text communication.
+- Functional voice messages.
+- Audio uploads and playback.
+- Photographs and video.
+- Emojis and custom stickers.
+- Live editable partner widgets.
+- Real GPS distance.
+- Consent-based location sharing.
+- Mood updates.
+- Private period tracking.
+- Private and shared journals.
+- 50 progressive quiz chapters.
+- 1,500 original quiz questions.
+- 365 additional daily questions.
+- 365 optional challenges.
+- 500 original date ideas.
+- Deterministic similarity scoring.
+- Prediction accuracy.
+- Working multiplayer games.
+- Virtual pets.
+- Virtual home.
+- Shared garden.
+- Calendar.
+- Tasks.
+- Shared notes.
+- Memories.
+- Love letters.
+- Time capsules.
+- Shared planning.
+- Relationship Wrapped.
+- Multilingual interface.
+- Appropriate native integrations.
+- Privacy controls.
+- Data export.
+- Data deletion.
+- Offline support where appropriate.
+
+## 125. Security completion
+
+Verify:
+
+- Private journals cannot be accessed by the other partner.
+- Health permissions are enforced.
+- Location revocation works.
+- Unrevealed quiz answers cannot be retrieved.
+- Secret gift plans remain private.
+- Private documents cannot be downloaded without permission.
+- Unauthorized real-time subscriptions are rejected.
+- Recovery does not bypass encryption.
+- No private data appears in analytics or logs.
+- Sensitive metadata is stripped appropriately.
+- Authentication credentials are not exposed.
+- Device revocation functions correctly.
+
+## 126. Deployment completion
+
+Verify:
+
+- The application launches.
+- Database migrations succeed.
+- Seed scripts succeed.
+- Two-device communication works.
+- Core offline scenarios work.
+- Critical automated tests pass.
+- Backups can be restored.
+- Installation instructions are usable.
+- Hosting requirements are documented.
+- Platform limitations are explicit.
+- Known bugs are documented.
+
+---
+
+# PART XXV — INSTRUCTIONS TO THE AUTONOMOUS CODING AGENT
+
+## 127. Execution rules
+
+Begin by inspecting the existing repository.
+
+Do not delete existing working functionality.
+
+If the repository is empty:
+
+1. Create the architecture.
+2. Establish the documentation.
+3. Create the feature registry.
+4. Design the database.
+5. Define the security model.
+6. Define the synchronization architecture.
+7. Set up the development environment.
+8. Implement the vertical slice.
+9. Test it.
+10. Continue through the roadmap.
+
+Make reasonable engineering decisions without repeatedly asking unnecessary questions.
+
+If a decision has major security, cost or privacy implications, choose a conservative default and document it.
+
+Do not purchase services, publish private data, authorize paid APIs or expose credentials without approval.
+
+Use existing maintained libraries rather than unnecessarily recreating complex infrastructure.
+
+## 128. Development discipline
+
+For each feature:
+
+1. Read the requirements.
+2. Identify dependencies.
+3. Define data ownership.
+4. Define permissions.
+5. Define acceptance criteria.
+6. Implement backend logic.
+7. Implement frontend functionality.
+8. Implement tests.
+9. Run tests.
+10. Verify behavior.
+11. Update documentation.
+12. Update implementation status.
+13. Commit logically related changes.
+
+If tests fail, investigate rather than hiding failures.
+
+Never mock a feature and then claim that real functionality works.
+
+Use feature flags for incomplete modules.
+
+## 129. Autonomous progress reporting
+
+At the end of each implementation session, report:
+
+- Features implemented.
+- Features tested.
+- Tests passed.
+- Tests failed.
+- Files created.
+- Files modified.
+- Database migrations.
+- Security decisions.
+- Known limitations.
+- Blockers.
+- Remaining work.
+- Recommended next implementation task.
+
+Maintain persistent repository documentation so future coding sessions can continue without losing context.
+
+## 130. Final product philosophy
+
+Build an application that is:
+
+- Beautiful.
+- Private.
+- Secure.
+- Romantic.
+- Funny.
+- Respectful.
+- Practical.
+- Emotionally meaningful.
+- Technically reliable.
+- Affordable.
+- Customizable.
+- Accessible.
+- Sustainable.
+- Designed for exactly two people who want to understand each other better.
+
+Do not create a system that measures love through engagement, surveillance or artificial compatibility judgments.
+
+Do not sacrifice privacy for convenience.
+
+Do not sacrifice usability for feature quantity.
+
+The application should feel like our own private digital universe.
+
+**Idriss + Imane = I² Universe.**
+
+**Two personalities. One story. Infinite discoveries.**
+
+END OF MASTER DEVELOPMENT SPECIFICATION.

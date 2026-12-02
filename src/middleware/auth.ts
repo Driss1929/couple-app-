@@ -12,7 +12,7 @@ export interface AuthUser {
   displayName: string;
   avatarUrl: string;
   bio: string;
-  preferredLang: 'en' | 'fr' | 'darija';
+  preferredLang: 'en' | 'fr' | 'ar' | 'darija';
   theme: 'light' | 'dark';
 }
 
@@ -44,8 +44,17 @@ export async function resolveSessionUser(
   const requestedViewer = String(req.headers['x-viewer-username'] ?? '')
     .trim()
     .toLowerCase();
+  const cookieViewer = String(req.cookies?.idriss_imane_viewer ?? '')
+    .trim()
+    .toLowerCase();
   const preferredUsername: PartnerUsername =
-    requestedViewer === 'imane' ? 'imane' : 'idriss';
+    requestedViewer === 'imane'
+      ? 'imane'
+      : requestedViewer === 'idriss'
+        ? 'idriss'
+        : cookieViewer === 'imane'
+          ? 'imane'
+          : 'idriss';
 
   if (!isDatabaseConfigured()) {
     const memUser = memoryStore.getUserByUsername(preferredUsername)!;
@@ -81,7 +90,7 @@ export async function resolveSessionUser(
           displayName: match.displayName,
           avatarUrl: match.avatarUrl,
           bio: match.bio,
-          preferredLang: (match.preferredLang as 'en' | 'fr' | 'darija') || 'en',
+          preferredLang: (match.preferredLang as 'en' | 'fr' | 'ar' | 'darija') || 'en',
           theme: (match.theme as 'light' | 'dark') || 'light',
         },
       };
@@ -104,7 +113,7 @@ export async function resolveSessionUser(
       displayName: fallbackUser.displayName,
       avatarUrl: fallbackUser.avatarUrl,
       bio: fallbackUser.bio,
-      preferredLang: (fallbackUser.preferredLang as 'en' | 'fr' | 'darija') || 'en',
+      preferredLang: (fallbackUser.preferredLang as 'en' | 'fr' | 'ar' | 'darija') || 'en',
       theme: (fallbackUser.theme as 'light' | 'dark') || 'light',
     },
   };

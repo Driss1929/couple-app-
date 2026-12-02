@@ -19,6 +19,7 @@ import {
   YAxis,
 } from 'recharts';
 import { apiFetch, ApiError } from '../lib/api.ts';
+import { TOTAL_CHAPTERS } from '../lib/journeyLogic.ts';
 import { pickText, UI_COPY } from '../lib/i18n.ts';
 import { CONTEXTUAL_MESSAGES, pickContextualMessage } from '../data/extras.ts';
 import type { AnswerPayload, LanguageCode, LocalizedOption } from '../types/quiz.ts';
@@ -411,7 +412,7 @@ export function ChapterView({
             <span>{copy.backToJourney}</span>
           </button>
 
-          {chapterNumber < 20 && (
+          {chapterNumber < TOTAL_CHAPTERS && (
             <button
               type="button"
               onClick={() => onOpenNextChapter(chapterNumber + 1)}

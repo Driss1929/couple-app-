@@ -1,0 +1,2294 @@
+PROJECT: THE I² UNIVERSE
+
+Two personalities. One story. Infinite discoveries.
+
+1. Mission and project overview
+
+Act as a senior full-stack engineer, mobile application developer, database architect, cybersecurity engineer, product manager, game designer, and UI/UX designer.
+
+Build a complete, production-ready, private couples application exclusively for Idriss and Imane.
+
+Combine the best concepts from Paired, Couple Joy, Love8, Between, SumOne, Widgetable, Flo, Clue, Cupla, Lovewick, Agapé, Locket, Snapchat, WhatsApp, and Spotify Wrapped into one unified application.
+
+The application should become our private digital universe, allowing us to communicate, play, discover each other, share emotions, track important events, preserve memories, plan our future, and feel connected even when we are physically far apart.
+
+This must be a fully functional application, not a static demonstration.
+
+Non-negotiable requirements
+
+- No +18 questions or sexually explicit content.
+- No advertisements.
+- No public profiles.
+- No public registration.
+- No unnecessary paid APIs.
+- Prefer free and open-source technologies.
+- Real-time synchronization between both accounts.
+- Persistent database storage.
+- Mobile-first design.
+- Android, iOS, and web compatibility where technically possible.
+- Privacy-first architecture.
+- All modules must be connected to real functionality.
+- No randomly generated statistics pretending to be real.
+- No placeholder buttons or unfinished screens.
+- Never expose private information without the owner's permission.
+
+---
+
+2. Authentication and accounts
+
+Create exactly two initial accounts.
+
+Idriss
+
+- Username: idriss
+- Initial password: idriss
+- Display name: Idriss
+
+Imane
+
+- Username: imane
+- Initial password: imane
+- Display name: Imane
+
+Treat these credentials as development or initial onboarding credentials. Require secure password changes before public deployment.
+
+Implement:
+
+- Secure password hashing.
+- Persistent authentication.
+- Remember me.
+- Password changes.
+- Profile photographs.
+- Custom avatars.
+- Personalized themes.
+- Optional biometric unlocking.
+- Device and session management.
+- Secure logout.
+- App PIN protection.
+- Private notification previews.
+- Account recovery.
+- Protection against unauthorized access.
+
+Do not hardcode passwords into the frontend or expose them through API responses.
+
+---
+
+3. Main couple dashboard
+
+Create a beautiful personalized homepage containing:
+
+- Both profile photographs.
+- Relationship duration in years, months, days, hours, and minutes.
+- Current distance between partners.
+- Both partners' current moods.
+- Current availability.
+- Last shared location update.
+- Countdown until the next meeting.
+- Anniversary countdown.
+- Current quiz chapter.
+- Daily question.
+- Daily mission.
+- Shared pet status.
+- Latest received message.
+- Latest voice message.
+- Latest photograph.
+- Recent journal entry preview, if shared.
+- Upcoming calendar events.
+- Shared goals.
+- Imane's cycle information, according to her sharing preferences.
+- Personalized relationship statistics.
+- Weather in each partner's location, if enabled.
+- Quick affection buttons.
+- Live editable partner widget.
+
+Make dashboard cards customizable, reorderable, collapsible, and individually configurable.
+
+Each partner should be able to personalize their own dashboard.
+
+---
+
+4. Live partner widgets — core feature
+
+Create an advanced interactive widget system inspired by Locket, Widgetable, and Couple Joy.
+
+This is one of the most important features.
+
+Idriss should be able to design or edit a widget from his device, and the changes should automatically synchronize to Imane's device.
+
+Imane should be able to do the same for Idriss.
+
+Widget editor
+
+Provide a visual drag-and-drop widget editor supporting:
+
+- Custom text.
+- Photographs.
+- Emojis.
+- Stickers.
+- Handwritten messages.
+- Freehand drawings.
+- Background colors.
+- Gradients.
+- Fonts.
+- Decorative hearts.
+- Shapes.
+- Countdown timers.
+- Mood indicators.
+- Shared photographs.
+- Animated elements where supported.
+- Daily quotes.
+- Mini notes.
+- Love messages.
+- Voice message playback shortcuts.
+
+Allow users to resize, rotate, reposition, and customize elements.
+
+Widget types
+
+1. Love message widget.
+2. Latest photograph widget.
+3. Live distance widget.
+4. Partner mood widget.
+5. Relationship counter widget.
+6. Anniversary countdown.
+7. Next meeting countdown.
+8. Shared virtual pet widget.
+9. Handwritten note widget.
+10. Daily question widget.
+11. Drawing widget.
+12. Custom emoji widget.
+13. Availability status widget.
+14. Shared task widget.
+15. Daily appreciation widget.
+16. Cycle information widget with explicit permission.
+17. Voice message shortcut widget.
+18. Random memory widget.
+
+Live synchronization
+
+When either partner updates a shared widget:
+
+- Save the change to the database.
+- Broadcast the update in real time.
+- Update the partner's in-app dashboard immediately when connected.
+- Request a native home-screen widget refresh through supported operating-system mechanisms.
+- Display a notification if enabled.
+- Preserve previous versions in a widget history.
+- Allow reactions and replies.
+
+Example:
+
+Idriss draws a heart and writes, "I miss you."
+
+Imane receives the updated widget on her device without manually refreshing the in-app dashboard.
+
+Imane can react with an emoji, reply, or send her own widget.
+
+Native widgets
+
+Implement native Android and iOS home-screen widgets where supported.
+
+Add lock-screen widgets where the operating system permits them.
+
+Respect operating-system refresh limitations. Do not promise instantaneous background updates if the platform does not allow them.
+
+Always provide a fully synchronized in-app widget alternative.
+
+---
+
+5. Advanced private messaging
+
+Build a complete real-time private messaging system.
+
+Text messaging
+
+- Real-time messages.
+- Typing indicators.
+- Sent and delivered status.
+- Optional read receipts.
+- Reply to specific messages.
+- Edit messages.
+- Delete messages.
+- Pinned messages.
+- Message bookmarks.
+- Conversation search.
+- Date-based navigation.
+- Message reactions.
+- Animated message effects.
+- Scheduled messages.
+- Draft saving.
+- Offline message queue.
+- Automatic synchronization after reconnecting.
+
+Audio and voice messages
+
+Implement fully functional voice recording and sending.
+
+Allow users to:
+
+- Hold a microphone button to record.
+- Lock recording for hands-free use.
+- Pause and resume recording.
+- Cancel recordings.
+- Preview audio before sending.
+- Send short or long voice notes.
+- View audio waveforms.
+- Play, pause, and seek.
+- Change playback speed.
+- Download audio.
+- Reply to voice messages.
+- React to voice messages with emojis.
+- Bookmark favorite voice messages.
+- Upload existing audio files.
+- Record special romantic audio messages.
+- Attach audio to journals and memories.
+
+Add optional local or privacy-preserving voice transcription where technically feasible.
+
+Never send private recordings to external AI services without explicit permission.
+
+Media sharing
+
+- Photographs.
+- Videos.
+- Audio files.
+- Documents.
+- GIFs.
+- Drawings.
+- Stickers.
+- Voice recordings.
+- Shared locations.
+- Calendar events.
+- Journal entries.
+- Quiz results.
+- Memories.
+- Virtual gifts.
+
+Voice and video calling
+
+Implement private:
+
+- Audio calls.
+- Video calls.
+- Incoming call notifications.
+- Call history.
+- Microphone mute.
+- Camera switching.
+- Speaker controls.
+- Optional screen sharing where supported.
+
+Use WebRTC and appropriate signaling and relay infrastructure.
+
+Document any infrastructure costs or limitations.
+
+Never automatically record calls.
+
+---
+
+6. Emojis, stickers and reactions
+
+Create an extensive emoji and sticker system.
+
+Include:
+
+- Standard Unicode emojis.
+- Recently used emojis.
+- Favorite emojis.
+- Emoji search.
+- Animated emojis.
+- Romantic stickers.
+- Funny stickers.
+- Custom relationship stickers.
+- Personalized reaction packs.
+- Inside-joke stickers.
+- User-uploaded stickers.
+- Hand-drawn stickers.
+- Emoji combinations.
+- Custom avatar stickers.
+
+Allow both users to create personalized sticker packs.
+
+Examples:
+
+- Angry Imane.
+- Sleeping Idriss.
+- Dramatic Imane.
+- Overthinking Idriss.
+- Hungry couple.
+- Sending hugs.
+- Missing you.
+- Certified drama queen.
+- Professional overthinker.
+
+Keep all humor affectionate and respectful.
+
+Add quick reactions throughout the application, including messages, journals, widgets, photographs, memories, quizzes, and daily questions.
+
+---
+
+7. Real GPS distance and location sharing
+
+Implement actual geographic distance calculations using device GPS coordinates.
+
+Distance functionality
+
+- Calculate real straight-line distance using the Haversine formula.
+- Display distance in meters or kilometers.
+- Show last update time.
+- Show location accuracy.
+- Indicate whether data is current or outdated.
+- Update distance when new authorized coordinates become available.
+- Never simulate location data.
+
+Shared map
+
+- Display both partners on an interactive map when both consent.
+- Show approximate or precise locations according to individual settings.
+- Provide road distance and estimated travel time when routing services are available.
+- Save meaningful shared locations.
+- Add favorite meeting places.
+- Create a map of places visited together.
+- Support temporary location sharing.
+
+Optional location features
+
+- Arrival notifications.
+- Saved destinations.
+- Meeting point suggestions.
+- Halfway meeting locations.
+- Travel progress sharing.
+- Optional battery percentage sharing.
+- Partner weather information.
+
+Mandatory privacy safeguards
+
+Location sharing must be opt-in.
+
+Each partner must independently control:
+
+- Whether location sharing is enabled.
+- Whether precise or approximate location is shared.
+- Whether only distance is displayed.
+- Whether background tracking is permitted.
+- How long sharing remains active.
+- Whether location history is retained.
+
+Provide an obvious pause-sharing button.
+
+Never implement covert tracking, hidden monitoring, permission bypasses, or silent background surveillance.
+
+Do not interpret disabled location sharing as suspicious behavior.
+
+Default to storing only the latest authorized position rather than maintaining unnecessary location histories.
+
+---
+
+8. Imane's advanced period and cycle tracker
+
+Create a private menstrual cycle tracking module inspired by Flo and Clue.
+
+Imane must remain the owner of her health information.
+
+Cycle tracking
+
+- Log period start dates.
+- Log period end dates.
+- Edit historical periods.
+- Record cycle lengths.
+- Calculate average cycle duration.
+- Calculate average period duration.
+- Predict the next period.
+- Display predicted cycle phases.
+- Provide estimated ovulation dates.
+- Show prediction uncertainty.
+- Support irregular cycles.
+- Calendar visualization.
+- Monthly and yearly history.
+
+Symptom tracking
+
+Allow Imane to optionally record:
+
+- Cramps.
+- Headaches.
+- Fatigue.
+- Bloating.
+- Back pain.
+- Breast tenderness.
+- Acne.
+- Appetite changes.
+- Sleep quality.
+- Mood changes.
+- Energy levels.
+- Flow intensity.
+- Stress.
+- General discomfort.
+- Personal notes.
+
+Daily wellness check-in
+
+Include:
+
+- How are you feeling today?
+- Pain level.
+- Energy level.
+- Mood.
+- Sleep quality.
+- Water intake.
+- What kind of support would you appreciate?
+
+Partner mode
+
+Imane can choose whether Idriss sees:
+
+- Upcoming period estimate.
+- Current cycle phase.
+- General wellness status.
+- Selected symptoms.
+- Support requests.
+- Selected calendar events.
+
+Allow each data category to be shared or kept private independently.
+
+Support suggestions
+
+Provide general suggestions such as:
+
+- Ask her how she feels.
+- Offer practical help.
+- Give her space if requested.
+- Send a supportive message.
+- Suggest rest.
+- Remember her preferences.
+- Bring her favorite food if appropriate.
+
+Never assume Imane's emotions or behavior are caused by her menstrual cycle.
+
+Do not send cycle notifications unless she explicitly enables them.
+
+Medical limitations
+
+Predictions are estimates, not medical diagnoses.
+
+Do not present ovulation predictions as reliable contraception.
+
+Do not claim to diagnose hormonal or reproductive conditions.
+
+Allow Imane to export or permanently delete her health records.
+
+Encrypt sensitive health information and keep it separate from ordinary relationship statistics.
+
+---
+
+9. Advanced mood and emotional tracking
+
+Allow both partners to update their mood throughout the day.
+
+Mood options
+
+- Happy.
+- Sad.
+- Angry.
+- Tired.
+- Excited.
+- Stressed.
+- Anxious.
+- Lonely.
+- Romantic.
+- Hungry.
+- Bored.
+- Motivated.
+- Relaxed.
+- Overwhelmed.
+- Confused.
+- Proud.
+- Peaceful.
+- Missing you.
+- Annoyed.
+- Energetic.
+- Sleepy.
+- Sick.
+- Worried.
+- Grateful.
+- Custom mood.
+
+Allow multiple moods simultaneously.
+
+Mood updates
+
+Each mood update can contain:
+
+- Emoji.
+- Intensity level.
+- Short explanation.
+- Photograph.
+- Audio recording.
+- Journal attachment.
+- Custom message.
+- Expiration time.
+- Sharing preference.
+
+Support preferences
+
+Allow each person to select:
+
+- I need attention.
+- I need encouragement.
+- I need someone to listen.
+- I need some space.
+- I want to talk.
+- I want to play a game.
+- I need a hug.
+- I just wanted to share.
+- Everything is fine.
+
+Emotional dashboard
+
+- Daily mood calendar.
+- Weekly mood trends.
+- Monthly statistics.
+- Personal emotional journal.
+- Energy trends.
+- Stress trends.
+- Shared emotional check-ins.
+- Optional supportive notifications.
+
+Do not use mood information to diagnose mental health conditions or assign relationship quality scores.
+
+---
+
+10. Progressive relationship adventure
+
+Build a massive interactive quiz system containing at least 1,500 original questions across 50 chapters.
+
+The main purpose is to discover everything appropriate about each other's personalities, preferences, habits, ambitions, memories, and values.
+
+Strict unlocking system
+
+Only the first chapter is visible initially.
+
+All future quiz chapters must remain hidden.
+
+The next chapter becomes available only when both Idriss and Imane have completed the current chapter.
+
+If one finishes first, display a personalized waiting screen.
+
+Do not reveal answers before both partners submit.
+
+Allow uncomfortable questions to be skipped without penalty. A skipped question counts as handled for chapter progression.
+
+Store answers and progress automatically.
+
+Enforce unlocking logic at database and backend level.
+
+Do not allow direct URL manipulation to bypass progression.
+
+Chapters
+
+1. Who's more likely to?
+2. How well do you know me?
+3. This or that.
+4. Childhood memories.
+5. Our personalities.
+6. Funny habits.
+7. Favorite things.
+8. Food and restaurants.
+9. Travel preferences.
+10. Love languages.
+11. Would you rather?
+12. Daily routines.
+13. Our fears.
+14. Our ambitions.
+15. Our dreams.
+16. Relationship expectations.
+17. Communication styles.
+18. Family traditions.
+19. Friendship and social life.
+20. Money habits.
+21. Career plans.
+22. Dream lifestyle.
+23. Our future home.
+24. Emotional understanding.
+25. Difficult situations.
+26. Random hilarious questions.
+27. Guess your partner.
+28. Things we never asked.
+29. Relationship court.
+30. Our values.
+31. Decision-making.
+32. Stress management.
+33. Favorite shared memories.
+34. Pet preferences.
+35. Entertainment preferences.
+36. Romantic preferences.
+37. Gift preferences.
+38. Personal boundaries.
+39. Trust and respect.
+40. Conflict resolution.
+41. Our perfect holiday.
+42. Impossible choices.
+43. Unpopular opinions.
+44. Personality predictions.
+45. Life priorities.
+46. Couple traditions.
+47. What makes us happy.
+48. Our dream future.
+49. Ultimate partner knowledge test.
+50. The grand finale.
+
+Question formats
+
+- Multiple choice.
+- True or false.
+- Idriss, Imane, both, or neither.
+- This or that.
+- Ranking.
+- Multiple selection.
+- Slider.
+- Emoji selection.
+- Written response.
+- Voice response.
+- Image selection.
+- Prediction.
+- Scenario-based decisions.
+- Fill in the blank.
+- Drawing responses.
+- Timed questions.
+
+Question examples
+
+- Who is more dramatic?
+- Who apologizes first?
+- Who would get lost using Google Maps?
+- Who takes longer to reply?
+- Who is more stubborn?
+- Who would accidentally burn the kitchen?
+- Who would spend more money on unnecessary things?
+- Who overthinks a simple message?
+- Who would survive longer on an isolated island?
+- Who is more likely to become famous?
+- Who is better at keeping surprises?
+- What is your partner's dream vacation?
+- What does your partner do when stressed?
+- What makes your partner feel appreciated?
+- What is something your partner wishes people understood?
+- What would your partner do with one million dollars?
+
+Generate the full question bank as structured database seed files.
+
+Do not repeat questions with superficial wording changes.
+
+No inappropriate or +18 questions.
+
+---
+
+11. Similarity and compatibility engine
+
+After both partners complete a chapter, unlock a beautifully designed comparison report.
+
+Chapter results
+
+- Similarity percentage.
+- Number of matching answers.
+- Number of different answers.
+- Prediction accuracy.
+- Shared preferences.
+- Interesting differences.
+- Unexpected discoveries.
+- Side-by-side answer comparison.
+- Conversation recommendations.
+
+Final relationship report
+
+After all 50 chapters:
+
+- Overall answer similarity.
+- Personality similarity.
+- Lifestyle similarity.
+- Communication preferences.
+- Emotional understanding.
+- Shared values.
+- Travel preferences.
+- Future vision alignment.
+- Financial preference similarity.
+- Love language preferences.
+- How well Idriss knows Imane.
+- How well Imane knows Idriss.
+- Top 25 similarities.
+- Top 25 differences.
+- Most surprising discoveries.
+- Favorite shared memories.
+- Personalized activity recommendations.
+
+Scoring logic
+
+Use actual submitted answers.
+
+For categorical questions, score exact matches.
+
+For numerical scales, calculate normalized distance.
+
+For multiple selections, use an appropriate similarity coefficient.
+
+For ranked responses, calculate rank agreement.
+
+For prediction questions, compare predictions with the partner's actual responses.
+
+Exclude skipped questions from scoring.
+
+Do not automatically grade open-ended emotional answers.
+
+Show scoring explanations and the number of eligible questions.
+
+Display "not enough data" when necessary.
+
+Use radar charts, bar charts, progress indicators, animated reports, and downloadable summaries.
+
+Never present compatibility as a scientific measurement of love or the likelihood of relationship success.
+
+---
+
+12. Advanced journal system
+
+Build a complete journaling platform inside the application.
+
+Journal categories
+
+- Idriss's private journal.
+- Imane's private journal.
+- Shared couple journal.
+- Gratitude journal.
+- Emotional journal.
+- Dream journal.
+- Travel journal.
+- Daily life journal.
+- Relationship memories.
+- Letters to the future.
+
+Journal editor
+
+Support:
+
+- Rich text.
+- Headings.
+- Checklists.
+- Custom fonts.
+- Emojis.
+- Stickers.
+- Photographs.
+- Videos.
+- Voice recordings.
+- Audio attachments.
+- Handwritten notes.
+- Drawings.
+- Mood tags.
+- Date and time.
+- Optional location.
+- Custom categories.
+- Searchable tags.
+- Background themes.
+
+Journal privacy
+
+Each entry can be:
+
+- Completely private.
+- Shared immediately.
+- Shared on a future date.
+- Shared only when both complete a related prompt.
+
+Private entries must never be accessible by the other partner through API calls or direct URLs.
+
+Shared journal
+
+Allow both users to:
+
+- Collaboratively write entries.
+- Add photographs.
+- Reply to entries.
+- Leave emoji reactions.
+- Add voice comments.
+- Create shared daily summaries.
+- Write their versions of the same memory.
+
+Journal organization
+
+- Calendar view.
+- Timeline view.
+- Monthly archive.
+- Search.
+- Favorites.
+- Filters.
+- Entry history.
+- Drafts.
+- Export to PDF.
+- Export as structured data.
+- Optional reminders.
+
+Daily journal prompts
+
+Include questions such as:
+
+- What made you smile today?
+- What was the best moment of your day?
+- What are you grateful for?
+- What would you like your partner to know?
+- What memory would you like to keep forever?
+- What is something you learned today?
+
+---
+
+13. Daily questions and relationship check-ins
+
+Generate at least 365 additional daily questions.
+
+Both partners must answer before responses become visible.
+
+Include:
+
+- Daily relationship questions.
+- Weekly reflection.
+- Monthly relationship check-in.
+- Gratitude exercises.
+- Communication prompts.
+- Personal growth questions.
+- Shared goals review.
+- Appreciation exercises.
+
+Create optional reminders and forgiving streak mechanics.
+
+Never shame users for missing a day.
+
+---
+
+14. Multiplayer game center
+
+Implement fully functional synchronous and asynchronous multiplayer games.
+
+Classic games
+
+- Tic-tac-toe.
+- Connect Four.
+- Chess.
+- Checkers.
+- Rock-paper-scissors.
+- Hangman.
+- Memory matching.
+- Word guessing.
+- Battleship.
+- Dots and boxes.
+- Sudoku challenges.
+
+Creative games
+
+- Draw and guess.
+- Emoji guessing.
+- Guess the photograph.
+- Finish the sentence.
+- Guess the song using lawful audio sources.
+- Story building.
+- Collaborative drawing.
+- Guess the object.
+
+Relationship games
+
+- Couple trivia.
+- Guess your partner.
+- Relationship court.
+- Non-explicit truth or dare.
+- Would you rather?
+- Who knows whom better?
+- Two truths and a lie.
+- Partner predictions.
+- Compatibility challenges.
+- Spin the wheel.
+- Mystery questions.
+
+Game infrastructure
+
+- Real-time multiplayer sessions.
+- Turn-based state.
+- Invitations.
+- Reconnection support.
+- Scoreboards.
+- Game history.
+- Rematches.
+- Difficulty settings.
+- Daily tournaments.
+- Friendly achievements.
+
+Never lock relationship communication behind game performance.
+
+---
+
+15. Shared virtual pets
+
+Create a virtual pet adoption and care system.
+
+Allow both partners to choose:
+
+- Cat.
+- Dog.
+- Rabbit.
+- Penguin.
+- Hamster.
+- Panda.
+- Fantasy creature.
+
+Features:
+
+- Custom pet name.
+- Appearance customization.
+- Feeding.
+- Playing.
+- Bathing.
+- Dressing.
+- Sleeping.
+- Pet animations.
+- Growth stages.
+- Virtual accessories.
+- Pet room.
+- Pet photographs.
+- Pet diary.
+- Shared pet statistics.
+- Home-screen pet widget.
+
+Both users contribute to caring for the same pet.
+
+Earn virtual currency through quizzes, games, and optional activities.
+
+Do not include real-money purchases.
+
+Pets should never permanently die or emotionally punish users for being unavailable.
+
+---
+
+16. Virtual home and shared garden
+
+Create a shared customizable virtual apartment.
+
+Include:
+
+- Living room.
+- Bedroom decoration.
+- Kitchen.
+- Garden.
+- Pet area.
+- Game room.
+- Memory wall.
+- Custom furniture.
+- Wallpapers.
+- Lighting.
+- Decorative objects.
+- Seasonal decorations.
+- Shared plants.
+- Virtual gardening.
+- Unlockable furniture.
+
+Both partners can edit the virtual home.
+
+Synchronize all changes in real time.
+
+Add a dream-home builder where each person designs their ideal home and compares preferences.
+
+---
+
+17. Virtual affection and interactive gestures
+
+Create quick interactive buttons for:
+
+- Send a hug.
+- Send a kiss.
+- I miss you.
+- Thinking about you.
+- Good morning.
+- Good night.
+- I'm proud of you.
+- You can do it.
+- I'm here for you.
+- Thank you.
+- I appreciate you.
+- Send flowers.
+- Send chocolate.
+- Send coffee.
+- Send a heart.
+- Send a virtual gift.
+
+Each action can trigger:
+
+- In-app animation.
+- Optional push notification.
+- Widget update.
+- Emoji reaction.
+- Custom message.
+
+Also implement:
+
+- Collaborative heartbeat-themed animations.
+- Touch-the-screen connection game.
+- Shared drawing canvas.
+- Digital hand-holding animation.
+- Personalized affection history.
+
+Clearly distinguish playful animations from actual biometric measurements.
+
+---
+
+18. Letters, time capsules and appreciation
+
+Love letters
+
+- Rich-text editor.
+- Custom stationery.
+- Digital envelopes.
+- Animated opening.
+- Audio letters.
+- Photographic letters.
+- Handwritten letters.
+- Scheduled delivery.
+- Favorites.
+- Letter archive.
+
+Time capsules
+
+Create capsules containing:
+
+- Letters.
+- Audio.
+- Photographs.
+- Videos.
+- Predictions.
+- Future wishes.
+- Memories.
+
+Allow opening after a chosen date.
+
+Appreciation jar
+
+Both partners can deposit appreciation messages.
+
+Allow random message selection and special appreciation reminders.
+
+Love coupons
+
+Examples:
+
+- Choose tonight's movie.
+- Breakfast together.
+- Your favorite dessert.
+- A surprise date.
+- A long conversation.
+- A walk together.
+- A homemade dinner.
+
+Coupons are playful invitations, not obligations.
+
+---
+
+19. Memories and relationship timeline
+
+Build a complete digital memory museum.
+
+Timeline
+
+Store:
+
+- First meeting.
+- First date.
+- Relationship beginning.
+- First photograph together.
+- Important conversations.
+- Anniversaries.
+- Birthdays.
+- Trips.
+- Adventures.
+- Funny stories.
+- Achievements.
+- Shared milestones.
+
+Private photo and video albums
+
+- Album creation.
+- Media uploads.
+- Captions.
+- Reactions.
+- Comments.
+- Favorites.
+- Photo slideshows.
+- Video collections.
+- Digital scrapbook.
+- Collages.
+- Photo booth.
+- Custom frames.
+- Date-based organization.
+- On-this-day memories.
+
+Love map
+
+Allow both partners to save meaningful places.
+
+Each place can include:
+
+- Coordinates.
+- Photograph.
+- Date.
+- Description.
+- Favorite memory.
+- Journal entry.
+- Audio recording.
+
+Our story
+
+Generate an organized relationship biography using memories explicitly selected by both users.
+
+Memory quiz
+
+Create custom quizzes based on existing shared memories.
+
+Never expose unrevealed private journal entries through memory generation.
+
+---
+
+20. Shared calendar and scheduling
+
+Create a comprehensive shared calendar.
+
+Support:
+
+- Birthdays.
+- Anniversaries.
+- Date nights.
+- Holidays.
+- Work schedules.
+- Study schedules.
+- Exams.
+- Appointments.
+- Trips.
+- Meetings.
+- Personal events.
+- Shared reminders.
+- Recurring events.
+
+Provide:
+
+- Daily view.
+- Weekly view.
+- Monthly view.
+- Agenda view.
+- Event colors.
+- Notifications.
+- Availability comparison.
+- Suggested meeting times.
+- Event invitations.
+- Optional Google Calendar synchronization.
+- Calendar import and export.
+
+Personal events can be marked private or shared as busy without displaying details.
+
+---
+
+21. Countdown system
+
+Allow unlimited countdowns for:
+
+- Next meeting.
+- Anniversary.
+- Birthdays.
+- Holidays.
+- Upcoming dates.
+- Trips.
+- Special surprises.
+- Personal goals.
+- Exams.
+- Important milestones.
+
+Each countdown can include:
+
+- Title.
+- Photograph.
+- Custom background.
+- Exact date and time.
+- Time zone.
+- Widget.
+- Optional reminders.
+- Celebration animation.
+
+---
+
+22. Bucket list, goals and future planning
+
+Create a collaborative bucket list.
+
+Categories:
+
+- Places to visit.
+- Countries to explore.
+- Restaurants to try.
+- Movies to watch.
+- Activities.
+- Romantic dates.
+- Adventures.
+- Dream purchases.
+- Career achievements.
+- Educational goals.
+- Future milestones.
+- Shared experiences.
+
+Allow:
+
+- Add goals.
+- Assign target dates.
+- Add photographs.
+- Vote on ideas.
+- Set priorities.
+- Track progress.
+- Add budgets.
+- Mark as completed.
+- Attach memories.
+
+Add a shared future vision board with photographs, text, plans, and dreams.
+
+---
+
+23. Date planning and activity generator
+
+Create a date idea library with at least 500 original ideas.
+
+Filter by:
+
+- Budget.
+- Location.
+- Available time.
+- Weather.
+- Indoor or outdoor.
+- Romantic or funny.
+- Relaxing or adventurous.
+- Food.
+- Distance.
+- At home.
+- Long-distance activities.
+
+Support Moroccan date ideas, including affordable activities.
+
+Include:
+
+- Random date generator.
+- Surprise date planning.
+- Date voting.
+- Date budget.
+- Calendar integration.
+- Date preparation checklist.
+- Post-date memories.
+- Date ratings.
+
+---
+
+24. Movie, music and food activities
+
+Movie night
+
+- Shared watchlist.
+- Movie voting.
+- Swipe-based matching.
+- Genre preferences.
+- Favorite movies.
+- Ratings.
+- Watched history.
+- Synchronized watch sessions using supported lawful services.
+
+Music
+
+- Shared playlists.
+- Favorite songs.
+- Song dedications.
+- Songs that remind us of each other.
+- Music-based memories.
+- Playlist links.
+- Optional authorized music-service integrations.
+
+Food picker
+
+- Restaurant preferences.
+- Favorite meals.
+- Cuisine preferences.
+- Swipe to choose meals.
+- Random food generator.
+- Shared recipe collection.
+- Cooking challenges.
+
+---
+
+25. Shared finances and savings
+
+Create an optional financial planning module.
+
+Include:
+
+- Shared savings goals.
+- Trip budgets.
+- Date budgets.
+- Shared expense records.
+- Expense categories.
+- Contributions.
+- Budget visualizations.
+- Currency selection.
+- Goal progress.
+- Wishlists.
+
+Do not require bank account connections.
+
+Do not expose private financial records without explicit sharing.
+
+Support Moroccan dirham and other currencies.
+
+---
+
+26. Travel planner
+
+Include:
+
+- Destination wishlist.
+- Shared travel itineraries.
+- Flight information entered manually or through authorized integrations.
+- Accommodation planning.
+- Packing lists.
+- Travel budgets.
+- Places to visit.
+- Travel countdowns.
+- Travel photographs.
+- Shared trip journals.
+- Maps.
+- Travel voting.
+- Completed trip history.
+
+---
+
+27. Gift wishlist and partner handbook
+
+Create an editable handbook for understanding each other.
+
+Personal preferences
+
+- Favorite colors.
+- Favorite food.
+- Favorite desserts.
+- Favorite flowers.
+- Favorite perfumes.
+- Favorite music.
+- Favorite movies.
+- Favorite places.
+- Clothing sizes.
+- Gift preferences.
+- Hobbies.
+- Things we dislike.
+- What makes us happy.
+- How we prefer to be comforted.
+- Communication preferences.
+- Personal boundaries.
+- Important dates.
+- Dream experiences.
+
+Each user decides what to share.
+
+Gift planning
+
+- Gift wishlist.
+- Secret gift ideas.
+- Budget.
+- Upcoming occasions.
+- Favorite shops.
+- Gift history.
+- Surprise mode.
+
+Secret gift ideas must remain hidden from the recipient.
+
+---
+
+28. Wellness, habits and personal goals
+
+Create optional individual and shared wellness trackers.
+
+Include:
+
+- Water intake.
+- Sleep duration.
+- Sleep quality.
+- Exercise.
+- Walking.
+- Steps.
+- Study hours.
+- Reading.
+- Personal habits.
+- Meditation.
+- Energy.
+- Productivity.
+- Personal goals.
+- Shared fitness challenges.
+
+Allow manual logging and optional authorized health-platform integrations where supported.
+
+All health and fitness sharing must be voluntary.
+
+---
+
+29. Availability and status
+
+Allow users to display customizable statuses.
+
+Examples:
+
+- Available.
+- Working.
+- Studying.
+- Sleeping.
+- Eating.
+- Driving.
+- Busy.
+- Relaxing.
+- With family.
+- Gaming.
+- Missing you.
+- Do not disturb.
+
+Support:
+
+- Custom emojis.
+- Custom messages.
+- Status expiration.
+- Quiet hours.
+- Optional notification suppression.
+- Manual availability sharing.
+
+Do not infer or track activities without permission.
+
+---
+
+30. Shared tasks and organization
+
+Implement:
+
+- Shared to-do lists.
+- Personal tasks.
+- Shopping lists.
+- Recurring tasks.
+- Priorities.
+- Due dates.
+- Checklists.
+- Task assignment.
+- Notes.
+- Attachments.
+- Reminders.
+- Completion statistics.
+- Collaborative planning.
+
+---
+
+31. Relationship support center
+
+Create a respectful relationship reflection area.
+
+Include:
+
+- Weekly check-ins.
+- Appreciation exercises.
+- Communication prompts.
+- Shared problem-solving.
+- Apology messages.
+- Personal boundaries.
+- Conflict reflection.
+- Emotional support requests.
+- Conversation cards.
+- Digital promises.
+- Relationship agreements.
+
+Allow both partners to suggest improvements without assigning blame.
+
+Do not create loyalty scores, suspicion alerts, manipulation mechanisms, or relationship punishment systems.
+
+---
+
+32. AI relationship assistant
+
+Create an optional AI-powered assistant.
+
+Features:
+
+- Suggest conversation topics.
+- Generate date ideas.
+- Suggest affordable activities.
+- Create personalized quizzes.
+- Generate non-explicit romantic letters.
+- Suggest thoughtful gifts.
+- Generate journal prompts.
+- Summarize selected shared memories.
+- Create shared travel ideas.
+- Suggest general supportive messages.
+- Generate personalized poetry.
+- Create funny couple challenges.
+- Generate optional audio summaries of selected memories.
+
+Use a privacy-preserving local model when practical.
+
+External AI processing must be opt-in.
+
+Never automatically send private conversations, journals, health data, voice recordings, or precise locations to an AI provider.
+
+The assistant must not diagnose relationship problems or mental health conditions.
+
+---
+
+33. Achievements, XP and virtual economy
+
+Create an extensive achievement system.
+
+Examples:
+
+- Mind Readers.
+- Comedy Duo.
+- Dream Team.
+- Memory Masters.
+- Future Architects.
+- Certified Overthinkers.
+- Master Communicators.
+- Pet Parents.
+- Adventure Partners.
+- Puzzle Champions.
+- Movie Experts.
+- Food Explorers.
+- Journal Keepers.
+- Creative Couple.
+- Birthday Experts.
+- Grand Finale Champions.
+
+Include:
+
+- XP.
+- Levels.
+- Virtual coins.
+- Unlockable decorations.
+- Pet accessories.
+- Sticker packs.
+- Avatar customization.
+- Seasonal rewards.
+- Surprise boxes.
+- Achievement history.
+
+No gambling mechanics or real-money purchases.
+
+Do not penalize users for declining activities or taking breaks.
+
+---
+
+34. Daily missions and surprise challenges
+
+Create at least 365 optional daily challenges.
+
+Examples:
+
+- Send a voice message explaining what you appreciate.
+- Share a funny childhood memory.
+- Draw your partner.
+- Recommend a song.
+- Write three compliments.
+- Share your favorite photograph.
+- Plan an affordable date.
+- Play a multiplayer game.
+- Send a handwritten note.
+- Create a shared journal entry.
+- Update your partner's widget.
+- Choose a dream holiday together.
+
+Add optional weekly and monthly challenges.
+
+---
+
+35. Relationship Wrapped and analytics
+
+Create Spotify Wrapped-style weekly, monthly, and yearly relationship summaries.
+
+Include statistics based on actual activity:
+
+- Days together.
+- Questions answered.
+- Quizzes completed.
+- Matching answers.
+- Games played.
+- Favorite games.
+- Shared memories.
+- Journal entries shared.
+- Voice messages exchanged.
+- Photographs shared.
+- Affection gestures.
+- Completed goals.
+- Dates completed.
+- Pet milestones.
+- Most-used emojis.
+- Most-played songs from tracked app activity.
+- Most-used sticker.
+- Favorite activities.
+- Cities visited together.
+- Funniest quiz results.
+- Shared achievements.
+
+Generate interactive animated presentations.
+
+Allow export as images or PDFs.
+
+Do not include private journal content, medical information, or location history without explicit consent.
+
+---
+
+36. Notifications
+
+Implement configurable notifications for:
+
+- New messages.
+- Voice messages.
+- Reactions.
+- Widget updates.
+- Daily questions.
+- Chapter completion.
+- Game invitations.
+- Mood updates.
+- Shared support requests.
+- Calendar events.
+- Birthdays.
+- Anniversaries.
+- Time capsule openings.
+- Shared goals.
+- Pet activities.
+- Optional period reminders.
+- Optional location arrivals.
+- Scheduled messages.
+
+Include:
+
+- Quiet hours.
+- Per-category settings.
+- Sound customization where supported.
+- Vibration customization where supported.
+- Private lock-screen previews.
+- Notification history.
+- Mute controls.
+
+Never display sensitive medical or location information on the lock screen by default.
+
+---
+
+37. Design system and user experience
+
+Create a premium, modern, romantic interface.
+
+Combine inspiration from:
+
+- Spotify's dark interface.
+- Apple's visual simplicity.
+- Duolingo's progression system.
+- Notion's customization.
+- Snapchat's playful interactions.
+- Locket's instant photo sharing.
+- Premium relationship applications.
+
+Themes
+
+- Romantic cream.
+- Burgundy.
+- Midnight black.
+- Soft lavender.
+- Rose pink.
+- Ocean blue.
+- Forest green.
+- Custom user theme.
+
+Design requirements
+
+- Mobile-first.
+- Native-feeling navigation.
+- Smooth transitions.
+- Elegant typography.
+- Subtle glassmorphism.
+- Beautiful illustrations.
+- Micro-interactions.
+- Animated hearts.
+- Confetti.
+- Haptic feedback where supported.
+- Skeleton loading states.
+- Thoughtful empty states.
+- Accessibility.
+- Reduced-motion support.
+- Light and dark modes.
+- Customizable dashboard.
+
+Do not make the design excessively childish.
+
+Make the application feel like a personalized premium product.
+
+---
+
+38. Application navigation
+
+Organize the many features into a simple navigation structure.
+
+Home
+
+Dashboard, distance, mood, widgets, quick actions, and daily updates.
+
+Chat
+
+Messages, audio, photographs, calls, emojis, and stickers.
+
+Play
+
+Quizzes, multiplayer games, challenges, achievements, pets, and virtual home.
+
+Our Life
+
+Journal, memories, photographs, relationship timeline, love map, letters, and time capsules.
+
+Planner
+
+Calendar, dates, bucket list, goals, tasks, travel, finances, and wishlists.
+
+Profile and settings
+
+Personal preferences, health tracking, privacy controls, appearance, notifications, and account management.
+
+Use contextual sub-navigation to avoid overcrowding the interface.
+
+---
+
+39. Multilingual support
+
+Support:
+
+- English.
+- French.
+- Arabic.
+- Moroccan Darija.
+
+Implement:
+
+- Full internationalization architecture.
+- Right-to-left layouts for Arabic.
+- Persistent language settings.
+- Localized dates and time.
+- Localized notifications.
+- Localized interface strings.
+- Translated quiz questions and prompts.
+
+Each partner can choose a different interface language.
+
+Shared answers must remain in their original language unless the author explicitly requests translation.
+
+---
+
+40. Technical architecture
+
+Use a modern, maintainable, open-source-first architecture.
+
+Mobile application
+
+- React Native.
+- Expo.
+- TypeScript.
+- Expo Router.
+- NativeWind or an equivalent styling solution.
+- React Native Reanimated.
+- Appropriate native modules.
+
+Use development builds or custom native modules for features requiring native functionality.
+
+Web application
+
+- Next.js.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Responsive PWA functionality.
+
+Backend
+
+- PostgreSQL.
+- Supabase or a suitable self-hosted alternative.
+- Secure authentication.
+- Row-level security.
+- Real-time subscriptions.
+- Private object storage.
+- Background jobs.
+- Server-side validation.
+
+Maps
+
+- OpenStreetMap data.
+- MapLibre.
+- Appropriate tile provider.
+- OSRM or another routing engine.
+
+Respect map attribution, usage limits, and tile-provider policies.
+
+Communication
+
+- WebRTC.
+- Secure signaling.
+- STUN/TURN infrastructure as required.
+- WebSocket or database-backed real-time events.
+
+Other infrastructure
+
+- Push notifications.
+- Native widget integrations.
+- Media recording.
+- Image and video compression.
+- Audio compression.
+- Local caching.
+- Background synchronization.
+- Optional local AI inference.
+
+Choose stable compatible dependencies.
+
+Avoid unnecessary paid services.
+
+---
+
+41. Database architecture
+
+Design normalized database tables and relationships for:
+
+- Users.
+- Profiles.
+- Couples.
+- Sessions.
+- Devices.
+- Permissions.
+- Privacy settings.
+- Notification preferences.
+- Messages.
+- Message attachments.
+- Voice recordings.
+- Message reactions.
+- Sticker packs.
+- Stickers.
+- Calls.
+- Widgets.
+- Widget elements.
+- Widget revisions.
+- Widget reactions.
+- Locations.
+- Location sharing permissions.
+- Mood updates.
+- Mood history.
+- Period logs.
+- Cycle predictions.
+- Health symptoms.
+- Health sharing permissions.
+- Journals.
+- Journal entries.
+- Journal attachments.
+- Journal comments.
+- Chapters.
+- Questions.
+- Question translations.
+- Answers.
+- Predictions.
+- Quiz progress.
+- Chapter results.
+- Similarity reports.
+- Daily questions.
+- Challenges.
+- Games.
+- Game sessions.
+- Game moves.
+- Achievements.
+- Virtual currency transactions.
+- Pets.
+- Pet inventories.
+- Virtual rooms.
+- Furniture.
+- Gardens.
+- Memories.
+- Photo albums.
+- Media assets.
+- Letters.
+- Time capsules.
+- Appreciation messages.
+- Love coupons.
+- Calendar events.
+- Countdowns.
+- Goals.
+- Bucket lists.
+- Date ideas.
+- Trips.
+- Expenses.
+- Savings goals.
+- Tasks.
+- Movies.
+- Music links.
+- Recipes.
+- Gift wishlists.
+- Partner preferences.
+- Habits.
+- Wellness logs.
+- Status updates.
+- AI preferences.
+- Wrapped reports.
+- Notifications.
+- Security events.
+
+Include primary keys, foreign keys, indexes, timestamps, constraints, migrations, and access-control policies.
+
+Ensure both partners belong to the same private couple workspace while retaining individual ownership of sensitive records.
+
+---
+
+42. Real-time synchronization
+
+This requirement applies throughout the application.
+
+When Idriss performs an authorized shared action, Imane should receive the update immediately when connected, and vice versa.
+
+Synchronize:
+
+- Messages.
+- Voice recordings.
+- Emoji reactions.
+- Photographs.
+- Widgets.
+- Mood.
+- Availability.
+- Authorized GPS updates.
+- Shared cycle information.
+- Quiz progress.
+- Chapter unlocking.
+- Game moves.
+- Virtual pet changes.
+- Virtual home edits.
+- Shared journal entries.
+- Calendar events.
+- Tasks.
+- Memories.
+- Goals.
+- Achievements.
+
+Use optimistic updates carefully.
+
+Handle:
+
+- Connection loss.
+- Reconnection.
+- Duplicate events.
+- Concurrent editing.
+- Version conflicts.
+- Offline changes.
+- Failed uploads.
+- Message ordering.
+- Data consistency.
+- Expired sessions.
+
+Use persistent server-side records rather than relying exclusively on ephemeral real-time events.
+
+---
+
+43. Security and privacy
+
+Treat this application as a highly sensitive personal platform.
+
+Implement:
+
+- HTTPS.
+- Secure authentication.
+- Password hashing.
+- Row-level security.
+- Server-side authorization.
+- Input validation.
+- Rate limiting.
+- Session expiration.
+- Secure token storage.
+- Private media storage.
+- Expiring media access URLs.
+- Encryption at rest.
+- Encryption in transit.
+- Sensitive data segregation.
+- Secure backups.
+- Device session revocation.
+- Data export.
+- Data deletion.
+- Abuse-resistant API design.
+- Protection against IDOR, XSS, CSRF, and injection attacks.
+
+Evaluate established end-to-end encryption protocols for private messaging. Do not invent custom cryptographic algorithms or claim end-to-end encryption unless properly implemented and tested.
+
+Privacy boundaries
+
+The two partners must independently control:
+
+- Health information.
+- Location information.
+- Private journals.
+- Private photographs.
+- Mood visibility.
+- Read receipts.
+- Availability.
+- Personal financial information.
+- Notifications.
+- AI data processing.
+
+Never expose private records through real-time subscriptions, API payloads, analytics, notifications, backups accessible to the partner, or frontend caches.
+
+Provide a private mode for sensitive content.
+
+---
+
+44. Testing requirements
+
+Create automated tests for:
+
+- Authentication.
+- Password changes.
+- Account isolation.
+- Database permissions.
+- Private journal protection.
+- Health-data permissions.
+- Location-sharing consent.
+- Message privacy.
+- Audio recording.
+- Audio uploads.
+- Media playback.
+- Emoji reactions.
+- Real-time synchronization.
+- Widget editing.
+- Widget synchronization.
+- Chapter progression.
+- Answer hiding.
+- Similarity calculations.
+- Game logic.
+- Concurrent game moves.
+- Notification permissions.
+- Calendar functionality.
+- Offline synchronization.
+- Data export.
+- Data deletion.
+
+Include end-to-end tests simulating Idriss and Imane using two separate devices.
+
+Test that one account cannot access the other's private information by modifying requests.
+
+---
+
+45. Deployment and cost optimization
+
+Prefer affordable or free infrastructure for a private two-person application.
+
+Provide:
+
+- Local development instructions.
+- Docker configuration where appropriate.
+- Environment variable examples.
+- Database migration commands.
+- Database seed scripts.
+- Backend deployment instructions.
+- Web deployment instructions.
+- Android APK build instructions.
+- iOS build instructions.
+- Native widget setup.
+- Push notification setup.
+- Media storage configuration.
+- Backup and restore instructions.
+- Monitoring setup.
+- Cost estimates.
+
+Document which features can run entirely free and which may require hosting, relay servers, storage, developer accounts, or third-party services.
+
+Implement storage quotas, image compression, audio compression, caching, and configurable retention to minimize costs.
+
+Do not sacrifice security to reduce hosting expenses.
+
+---
+
+46. Implementation roadmap
+
+Do not attempt to generate a superficial interface for every feature simultaneously.
+
+Build the application in organized, testable phases.
+
+Phase 1 — Foundation
+
+- Repository architecture.
+- Authentication.
+- Database.
+- Privacy and permission system.
+- Profiles.
+- Navigation.
+- Design system.
+- Dashboard.
+
+Phase 2 — Communication
+
+- Text messaging.
+- Audio recording and playback.
+- Media sharing.
+- Emojis.
+- Stickers.
+- Reactions.
+- Notifications.
+- Real-time widgets.
+
+Phase 3 — Connection and wellness
+
+- Mood tracking.
+- Location and distance.
+- Availability.
+- Period tracker.
+- Shared wellness features.
+
+Phase 4 — Relationship discovery
+
+- Complete question bank.
+- Quiz progression.
+- Answer reveals.
+- Similarity engine.
+- Daily questions.
+- Achievements.
+
+Phase 5 — Journals and memories
+
+- Private journals.
+- Shared journals.
+- Albums.
+- Relationship timeline.
+- Letters.
+- Time capsules.
+- Love map.
+
+Phase 6 — Entertainment
+
+- Multiplayer games.
+- Virtual pet.
+- Virtual home.
+- Shared garden.
+- Virtual economy.
+- Daily challenges.
+
+Phase 7 — Planning
+
+- Calendar.
+- Countdowns.
+- Tasks.
+- Date planner.
+- Bucket list.
+- Travel.
+- Finances.
+- Gift wishlists.
+- Future planning.
+
+Phase 8 — Advanced functionality
+
+- Native widgets.
+- Audio and video calling.
+- Optional AI assistant.
+- Optional health integrations.
+- Relationship Wrapped.
+- Multilingual support.
+
+Phase 9 — Production readiness
+
+- Security audit.
+- Performance optimization.
+- Automated testing.
+- Accessibility audit.
+- Deployment.
+- Documentation.
+- Backup and recovery verification.
+
+Every phase must produce working, tested functionality.
+
+Maintain a feature implementation checklist in the repository.
+
+---
+
+47. Mandatory project documentation
+
+Generate and maintain:
+
+- README.md
+- AGENTS.md
+- ARCHITECTURE.md
+- ROADMAP.md
+- FEATURES.md
+- DATABASE.md
+- API.md
+- SECURITY.md
+- PRIVACY.md
+- DESIGN_SYSTEM.md
+- TESTING.md
+- DEPLOYMENT.md
+- COST_ESTIMATES.md
+- CHANGELOG.md
+
+Create a structured issue backlog.
+
+Track each feature as planned, in progress, implemented, tested, or blocked.
+
+Clearly document operating-system limitations and any required external infrastructure.
+
+---
+
+48. Final acceptance criteria
+
+The application is complete only when:
+
+- Idriss and Imane can securely log in from different devices.
+- They can exchange real text, audio, photographs, emojis, and stickers.
+- They can edit widgets that synchronize to each other's devices.
+- Real GPS distance works with mutual permission.
+- Both can update and share moods.
+- Imane can track her menstrual cycle and independently control sharing.
+- Private and shared journals work correctly.
+- All 50 quiz chapters follow progressive unlocking.
+- At least 1,500 original quiz questions exist.
+- At least 365 daily questions exist.
+- At least 365 challenges exist.
+- At least 500 date ideas exist.
+- Similarity reports use real answers.
+- Multiplayer games operate correctly.
+- Shared pets and virtual rooms synchronize.
+- Calendars, memories, tasks, and goals persist.
+- Notifications work according to user preferences.
+- Sensitive information remains private.
+- Native features are implemented where supported and limitations are documented.
+- The application can be deployed and installed.
+- Automated tests pass.
+
+Do not declare features complete if they are placeholders or simulations.
+
+---
+
+49. Instructions to the coding agent
+
+Start by inspecting the existing repository, if any.
+
+Then:
+
+1. Establish the project architecture.
+2. Create the documentation.
+3. Design the database.
+4. Establish privacy boundaries.
+5. Generate the implementation roadmap.
+6. Create the development environment.
+7. Implement features in dependency order.
+8. Write tests alongside functionality.
+9. Run and verify the application.
+10. Record actual implementation progress.
+
+Make reasonable technical decisions independently.
+
+Do not repeatedly ask unnecessary questions.
+
+Do not replace complex functionality with fake demonstrations.
+
+If a capability is technically limited by Android, iOS, browsers, or a third-party service, document the limitation and implement the best supported alternative.
+
+The final application should feel like a complete private operating system for Idriss and Imane's relationship.
+
+Build something that is genuinely useful every day, emotionally meaningful, entertaining, secure, and beautiful.
+
+End of project specification.

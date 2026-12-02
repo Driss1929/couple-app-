@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { and, desc, eq, sql } from 'drizzle-orm';
 import { db, isDatabaseConfigured, withUserRls } from './src/db/index.ts';
 import { createMemoryApiRouter } from './src/db/memoryApiRouter.ts';
+import { createI2ApiRouter } from './src/db/i2ApiRouter.ts';
 import {
   achievements,
   bucketList,
@@ -34,6 +35,7 @@ import {
 import {
   canAccessChapter,
   redactUnrevealedPartnerData,
+  TOTAL_CHAPTERS,
   type PartnerUsername,
 } from './src/lib/journeyLogic.ts';
 import {
@@ -92,6 +94,7 @@ app.use('/api', async (req, res, next) => {
     res.status(503).json({ error: 'Database temporarily unavailable. Please try again.' });
   }
 });
+app.use('/api/i2', requireAuth, createI2ApiRouter());
 
 function setSessionCookie(req: express.Request, res: express.Response, token: string) {
   const isHttps =
@@ -299,7 +302,7 @@ app.patch('/api/profile', requireAuth, async (req: AuthRequest, res) => {
       typeof req.body?.bio === 'string'
         ? req.body.bio.trim().slice(0, 240)
         : req.authUser!.bio;
-    const preferredLang = ['en', 'fr', 'darija'].includes(req.body?.preferredLang)
+    const preferredLang = ['en', 'fr', 'ar', 'darija'].includes(req.body?.preferredLang)
       ? req.body.preferredLang
       : req.authUser!.preferredLang;
     const theme = ['light', 'dark'].includes(req.body?.theme)
@@ -542,7 +545,8 @@ app.get('/api/dashboard', requireAuth, async (req: AuthRequest, res) => {
     }
 
     const totalQuestionsInJourney = questionCounts.length;
-    const overallJourneyPercentage = Math.round((completedChaptersCount / 20) * 100);
+    const totalChaptersCount = allChapters.length || TOTAL_CHAPTERS;
+    const overallJourneyPercentage = Math.round((completedChaptersCount / totalChaptersCount) * 100);
 
     // Couple Statistics
     const allMemories = await db.select({ id: memories.id }).from(memories);
@@ -586,9 +590,9 @@ app.get('/api/dashboard', requireAuth, async (req: AuthRequest, res) => {
       couplePhotoUrl: couplePhotoRow?.value ?? '',
       unlockedChapters,
       hiddenLockedCount,
-      totalChapters: 20,
+      totalChapters: totalChaptersCount,
       completedChaptersCount,
-      finalReportUnlocked: completedChaptersCount >= 20,
+      finalReportUnlocked: completedChaptersCount >= totalChaptersCount,
       overallJourneyPercentage,
       stats: {
         totalQuestionsAnswered: coupleAnswersCount,
@@ -957,9 +961,11 @@ app.get('/api/final-report', requireAuth, async (_req: AuthRequest, res) => {
     const progressRows = await db.select().from(chapterProgress);
     const unlockedResultsCount = progressRows.filter((p) => p.resultsUnlocked).length;
 
-    if (unlockedResultsCount < 20) {
+    const allChapters = await db.select().from(chapters);
+    const totalChaptersCount = allChapters.length || TOTAL_CHAPTERS;
+    if (unlockedResultsCount < totalChaptersCount) {
       res.status(403).json({
-        error: `Complete all 20 chapters together to unlock the Grand Relationship Report (${unlockedResultsCount}/20 completed).`,
+        error: `Complete all ${totalChaptersCount} chapters together to unlock the Grand Relationship Report (${unlockedResultsCount}/${totalChaptersCount} completed).`,
         code: 'FINAL_REPORT_LOCKED',
         completedChaptersCount: unlockedResultsCount,
       });
@@ -968,7 +974,6 @@ app.get('/api/final-report', requireAuth, async (_req: AuthRequest, res) => {
 
     const allUsers = await db.select().from(users);
     const usernameById = new Map(allUsers.map((u) => [u.id, u.username as PartnerUsername]));
-    const allChapters = await db.select().from(chapters);
     const chNumById = new Map(allChapters.map((c) => [c.id, c.chapterNumber]));
 
     const allQuestions = await db.select().from(questions);
@@ -1523,7 +1528,7 @@ async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false, ws: false },
       appType: 'spa',
     });
     app.use(vite.middlewares);

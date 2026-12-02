@@ -15,6 +15,22 @@
     scroll-behavior: smooth;
   }
 
+  html[data-theme-preset='soft_lavender']:not(.dark) {
+    background-color: #f6f2fb;
+  }
+
+  html[data-theme-preset='ocean_blue']:not(.dark) {
+    background-color: #f0f6fa;
+  }
+
+  html[data-theme-preset='forest_green']:not(.dark) {
+    background-color: #f1f6f3;
+  }
+
+  html[data-theme-preset='ramadan']:not(.dark) {
+    background-color: #fbf5eb;
+  }
+
   html.dark {
     background-color: #120d14;
     color: #faf5f7;

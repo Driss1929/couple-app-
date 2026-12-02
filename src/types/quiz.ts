@@ -1,4 +1,4 @@
-export type LanguageCode = 'en' | 'fr' | 'darija';
+export type LanguageCode = 'en' | 'fr' | 'ar' | 'darija';
 
 export type QuestionFormat =
   | 'whos_more_likely'

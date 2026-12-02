@@ -68,7 +68,7 @@ export async function ensureDatabaseSeeded(): Promise<void> {
           .onConflictDoNothing();
       }
 
-      // 2. Seed all 20 chapters & initial chapter_progress (only Chapter 1 unlocked)
+      // 2. Seed all 50 chapters & initial chapter_progress (only Chapter 1 unlocked)
       const existingChapters = await db.select().from(chapters);
       if (existingChapters.length < CHAPTERS_META.length) {
         for (const ch of CHAPTERS_META) {
@@ -96,11 +96,11 @@ export async function ensureDatabaseSeeded(): Promise<void> {
           .onConflictDoNothing();
       }
 
-      // 3. Seed 520 questions if missing
+      // 3. Seed 1,500+ questions if missing
       const existingQuestionsCount = await db
         .select({ id: questions.id })
         .from(questions)
-        .limit(520);
+        .limit(ALL_QUESTIONS.length);
 
       if (existingQuestionsCount.length < ALL_QUESTIONS.length) {
         const rowsToInsert = ALL_QUESTIONS.flatMap((item) => {

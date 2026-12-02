@@ -23,7 +23,7 @@ export interface MemUser {
   displayName: string;
   avatarUrl: string;
   bio: string;
-  preferredLang: 'en' | 'fr' | 'darija';
+  preferredLang: 'en' | 'fr' | 'ar' | 'darija';
   theme: 'light' | 'dark';
 }
 
@@ -371,6 +371,7 @@ class MemoryCoupleStore {
     checkUnlock('comedy_duo', completedNums.has(7) && completedNums.has(18));
     checkUnlock('certified_overthinkers', completedNums.has(1) && completedNums.has(9));
     checkUnlock('the_final_adventure', completedNums.size >= 20);
+    checkUnlock('grand_universe_50', completedNums.size >= 50);
     checkUnlock('memory_masters', this.memories.length >= 3);
     checkUnlock(
       'future_architects',

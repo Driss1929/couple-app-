@@ -4,6 +4,7 @@ import {
   canAccessChapter,
   evaluateChapterTransition,
   redactUnrevealedPartnerData,
+  TOTAL_CHAPTERS,
   type PartnerUsername,
 } from '../lib/journeyLogic.ts';
 import {
@@ -12,6 +13,7 @@ import {
 } from '../lib/scoring.ts';
 import { DATE_IDEAS_POOL } from '../data/extras.ts';
 import { chapterEventBus } from '../services/chapterTransitionService.ts';
+import { createI2ApiRouter } from './i2ApiRouter.ts';
 import type { AnswerPayload } from '../types/quiz.ts';
 
 const VIEWER_COOKIE_NAME = 'idriss_imane_viewer';
@@ -167,6 +169,7 @@ function checkMemoryChapterCompletion(chapterId: number, actorUserId: number) {
 
 export function createMemoryApiRouter(): express.Router {
   const router = express.Router();
+  router.use('/i2', createI2ApiRouter());
 
   // ==================== PASSWORDLESS SESSION & PROFILE SWITCHING ====================
 
@@ -216,7 +219,7 @@ export function createMemoryApiRouter(): express.Router {
     if (typeof req.body?.bio === 'string') {
       viewer.bio = req.body.bio.trim().slice(0, 240);
     }
-    if (['en', 'fr', 'darija'].includes(req.body?.preferredLang)) {
+    if (['en', 'fr', 'ar', 'darija'].includes(req.body?.preferredLang)) {
       viewer.preferredLang = req.body.preferredLang;
     }
     if (['light', 'dark'].includes(req.body?.theme)) {
@@ -397,7 +400,8 @@ export function createMemoryApiRouter(): express.Router {
     }
 
     const totalQuestionsInJourney = memoryStore.questions.length;
-    const overallJourneyPercentage = Math.round((completedChaptersCount / 20) * 100);
+    const totalChapters = memoryStore.chapters.length || TOTAL_CHAPTERS;
+    const overallJourneyPercentage = Math.round((completedChaptersCount / totalChapters) * 100);
     const recentEvents = [...memoryStore.chapterEvents]
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
       .slice(0, 8);
@@ -415,9 +419,9 @@ export function createMemoryApiRouter(): express.Router {
       couplePhotoUrl: memoryStore.coupleSettings.get('couple_photo_url') ?? '',
       unlockedChapters,
       hiddenLockedCount,
-      totalChapters: 20,
+      totalChapters,
       completedChaptersCount,
-      finalReportUnlocked: completedChaptersCount >= 20,
+      finalReportUnlocked: completedChaptersCount >= totalChapters,
       overallJourneyPercentage,
       stats: {
         totalQuestionsAnswered: memoryStore.userAnswers.length,
@@ -681,9 +685,10 @@ export function createMemoryApiRouter(): express.Router {
       (p) => p.resultsUnlocked
     ).length;
 
-    if (unlockedResultsCount < 20) {
+    const totalChapters = memoryStore.chapters.length || TOTAL_CHAPTERS;
+    if (unlockedResultsCount < totalChapters) {
       res.status(403).json({
-        error: `Complete all 20 chapters together to unlock the Grand Relationship Report (${unlockedResultsCount}/20 completed).`,
+        error: `Complete all ${totalChapters} chapters together to unlock the Grand Relationship Report (${unlockedResultsCount}/${totalChapters} completed).`,
         code: 'FINAL_REPORT_LOCKED',
         completedChaptersCount: unlockedResultsCount,
       });

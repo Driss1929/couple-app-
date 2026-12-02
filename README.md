@@ -1,40 +1,28 @@
-# Idriss & Imane — Private Relationship Adventure
+# I² Universe — Idriss & Imane
 
-A private, mobile-first couple's web application built exclusively for **Idriss** and **Imane**. Features progressive chapter unlocking across **20 chapters** and **520 unique PG-safe questions** (in English, French, and Moroccan Darija), PostgreSQL Row-Level Security (RLS), deterministic compatibility scoring, daily questions, time-sealed secret letters, surprise challenges, a shared memory wall, bucket list, random date idea generator, and collectible achievements.
+*Two personalities. One story. Infinite discoveries.*
 
-## Accounts & Privacy
+A private, consent-first relationship universe and installable PWA built exclusively for **Idriss & Imane**. Opens immediately with no blocking login gate and a 1-tap switcher between Idriss and Imane.
 
-- **Exclusive Accounts**: `idriss` (initial password `idriss`) and `imane` (initial password `imane`). Public registration is disabled.
-- **Security & Privacy**:
-  - Passwords hashed with Node `crypto.scryptSync` and random 16-byte salts.
-  - Persistent `HttpOnly` cookie sessions stored as SHA-256 hashes in PostgreSQL (`sessions`).
-  - PostgreSQL **Row-Level Security (`FORCE ROW LEVEL SECURITY`)** on `user_answers`, `predictions`, `daily_answers`, and `secret_letters` keyed off transaction-local `app.current_user_id`.
-  - Partner responses remain sealed on the server and database until both partners finish the current chapter (or both answer the daily question, or a secret letter's unlock date arrives).
-  - Direct URLs to locked chapters (`/chapter/N` or `#/chapter/N`) are blocked both in the UI router and on `/api/chapters/:chapterNumber`.
+## Hubs & Capabilities
+- **Home**: Live Partner Widgets Studio (animated canvas drawings, text, stickers, photos, revision restore), Together / Long-Distance mode, Dual Timezone & Hijri/Gregorian dates, Mood/Weather/Support check-ins, 1-tap Affection gestures, and opt-in browser Geolocation Haversine distance + Safe Check-ins.
+- **Chat**: Live SSE messaging, `MediaRecorder` voice notes (with playback speed & download), Darija/Arabizi multilingual search, polls, reactions, pins, and offline `localStorage` outbox.
+- **Play**: 20-Chapter Quiz Adventure (520 questions unlocked together), Daily Questions, 5 server-validated Multiplayer Games (Tic-Tac-Toe, Connect Four, RPS, Memory Match, Two Truths & a Lie), Love Court, and a gentle Shared Virtual Pet.
+- **Our Life**: Memory Wall, Private/Shared/Scheduled Journals, Secret Letters, PIN-protected Vault, Appreciation Jar, Love Coupons, Inside-Joke Dictionary, and Privacy-Safe Wrapped.
+- **Planner**: Dual Gregorian + Hijri Calendar (`shared` / `busy_only` / `private` privacy levels), Tasks/Grocery/Packing lists, Shared Notes, Multi-currency Expenses (`MAD`/`EUR`/`USD`), Secret Gift Surprises (hidden from recipient), and Bucket List.
+- **Profile & Care**: Experience Modes (`Simple`, `Standard`, `Universe`), 7 Theme Presets, 4 Languages (`EN`, `FR`, `AR` RTL, `Darija`), Consent Matrix, JSON Export, Sensitive Access Audit Log, and Imane's Private Cycle & Care Space.
 
-## Architecture
-
-- **Frontend**: React 19, Vite, Tailwind CSS v4, Lucide Icons, Recharts, Canvas Confetti.
-- **Backend**: Express (`server.ts`) serving both Vite dev middleware (`NODE_ENV !== 'production'`) and `/api/*` endpoints, plus SSE live event updates (`/api/events/stream`).
-- **Database**: Cloud SQL PostgreSQL managed with Drizzle ORM (`src/db/schema.ts`, `src/db/index.ts`, `src/db/rls.sql`, `src/db/seed.ts`).
-
-## Environment Variables
-
-Configured automatically in AI Studio / Cloud Run (see `.env.example` for template):
-- `SQL_HOST`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME` (runtime database pool)
-- `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD` (schema migrations via `drizzle-kit`)
-- `APP_URL`, `PORT` (default `3000`)
-
-## Development & Verification
-
+## Quick Start
 ```bash
-# Run unit tests (pure state machine, scoring, redaction, crypto, 520-question bank checks)
-npx --yes tsx --test src/lib/journeyLogic.test.ts
-
-# Start dev server (port 3000)
+npm install
 npm run dev
-
-# Build for production
-npm run build
-npm start
 ```
+
+## Verification Commands
+```bash
+npm run lint
+npx tsx --test src/lib/journeyLogic.test.ts src/lib/i2Universe.test.ts
+npm run build
+```
+
+See `/ARCHITECTURE.md`, `/API.md`, `/PRIVACY.md`, `/CONSENT_MATRIX.md`, `/TESTING.md`, and `/IMPLEMENTATION_STATUS.md` for full technical documentation.

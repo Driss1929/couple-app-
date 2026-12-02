@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "I² Universe",
+    "slug": "i2-universe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "i2universe",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.i2universe.couple",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "RECORD_AUDIO",
+        "USE_BIOMETRIC",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.i2universe.couple",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-notifications",
+      "expo-location",
+      "expo-audio",
+      "expo-local-authentication"
+    ]
+  }
+}

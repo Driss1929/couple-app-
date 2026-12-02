@@ -470,8 +470,8 @@ export function ProfileAndAchievementsView({
               <span className="block text-xs font-medium mb-2">
                 {pickText(lang, 'App Language', 'Langue', 'Logha')}
               </span>
-              <div className="grid grid-cols-3 gap-2">
-                {(['en', 'fr', 'darija'] as const).map((code) => (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {(['en', 'fr', 'ar', 'darija'] as const).map((code) => (
                   <button
                     key={code}
                     type="button"
@@ -482,7 +482,7 @@ export function ProfileAndAchievementsView({
                         : 'border-[#EAE0E5] dark:border-[#38293E] bg-[#FCF8F7] dark:bg-[#261C2B]'
                     }`}
                   >
-                    {code === 'en' ? 'English' : code === 'fr' ? 'Français' : 'Darija'}
+                    {code === 'en' ? 'English' : code === 'fr' ? 'Français' : code === 'ar' ? 'العربية' : 'Darija'}
                   </button>
                 ))}
               </div>
