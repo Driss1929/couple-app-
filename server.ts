@@ -3,7 +3,7 @@ import cookieParser from 'cookie-parser';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { and, desc, eq, sql } from 'drizzle-orm';
-import { db, withUserRls } from './src/db/index.ts';
+import { db, isDatabaseConfigured, withUserRls } from './src/db/index.ts';
 import {
   achievements,
   bucketList,
@@ -62,6 +62,12 @@ const PORT = 3000;
 
 app.set('trust proxy', 1);
 app.use(cookieParser());
+app.use((req, _res, next) => {
+  if (req.body !== undefined && !(req as { _body?: boolean })._body) {
+    (req as { _body?: boolean })._body = true;
+  }
+  next();
+});
 app.use(express.json({ limit: '6mb' }));
 
 // Prevent search engine indexing on all responses
@@ -72,6 +78,13 @@ app.use((_req, res, next) => {
 
 // Lazy initialization middleware for API routes (no eager startup probes)
 app.use('/api', async (_req, res, next) => {
+  if (!isDatabaseConfigured()) {
+    res.status(503).json({
+      error:
+        'Database is not configured. Set DATABASE_URL (or SQL_HOST, SQL_USER, SQL_PASSWORD, SQL_DB_NAME) in environment variables.',
+    });
+    return;
+  }
   try {
     await ensureDatabaseSeeded();
     next();
@@ -1481,4 +1494,9 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export { app };
+export default app;

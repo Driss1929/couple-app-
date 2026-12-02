@@ -69,6 +69,7 @@ interface ProfileAndAchievementsViewProps {
 }
 
 const AVATAR_PRESETS = [
+  { label: 'Idriss & Imane', url: '/src/assets/images/idriss_imane_couple.jpg' },
   { label: 'Idriss Portrait', url: '/src/assets/images/avatar_idriss_1796246863588.jpg' },
   { label: 'Imane Portrait', url: '/src/assets/images/avatar_imane_1796246863063.jpg' },
   { label: 'Couple Terrace', url: '/src/assets/images/chapter_cover_journey_1796246865212.jpg' },
@@ -432,12 +433,12 @@ export function ProfileAndAchievementsView({
               </h2>
             </div>
 
-            <div className="rounded-2xl overflow-hidden border border-[#EAE0E5] dark:border-[#38293E] bg-[#3E1326] h-40">
+            <div className="rounded-2xl overflow-hidden border border-[#EAE0E5] dark:border-[#38293E] bg-[#3E1326] h-52">
               <img
-                src={couplePhotoUrl || '/src/assets/images/chapter_cover_journey_1796246865212.jpg'}
+                src={couplePhotoUrl || '/src/assets/images/idriss_imane_couple.jpg'}
                 alt={`${user.displayName} & ${partner?.displayName ?? 'Partner'}`}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-[50%_46%]"
               />
             </div>
 

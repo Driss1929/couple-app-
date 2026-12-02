@@ -92,7 +92,7 @@ type AppRoute =
   | { view: 'profile' }
   | { view: 'final-report' };
 
-const JOURNEY_HERO_COVER = '/src/assets/images/chapter_cover_journey_1796246865212.jpg';
+const JOURNEY_HERO_COVER = '/src/assets/images/idriss_imane_couple.jpg';
 
 function parseRouteFromLocation(): AppRoute {
   const hash = window.location.hash.replace(/^#/, '');
@@ -541,16 +541,12 @@ export default function App() {
           <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-8">
             {/* Hero Journey Card */}
             <section className="rounded-3xl overflow-hidden border border-[#EAE0E5] dark:border-[#38293E] bg-white dark:bg-[#1C1420] shadow-sm grid grid-cols-1 lg:grid-cols-12">
-              <div className="lg:col-span-5 relative min-h-[220px] sm:min-h-[260px] bg-[#3E1326]">
+              <div className="lg:col-span-5 relative overflow-hidden h-[280px] sm:h-[320px] lg:h-[360px] bg-[#3E1326]">
                 <img
                   src={dashboard.couplePhotoUrl || JOURNEY_HERO_COVER}
-                  alt={
-                    dashboard.couplePhotoUrl
-                      ? `${user.displayName} & ${partnerName}`
-                      : 'Warm lantern-lit storybook scene'
-                  }
+                  alt={`${user.displayName} & ${partnerName}`}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover object-[50%_46%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1A0812]/80 via-[#1A0812]/25 to-transparent" />
                 <label className="absolute top-3 right-3 min-h-[44px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1A0812]/70 hover:bg-[#1A0812]/85 text-white text-xs font-medium backdrop-blur-sm border border-white/20 cursor-pointer transition-colors">

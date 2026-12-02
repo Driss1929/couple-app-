@@ -1,4 +1,5 @@
 import { eq } from 'drizzle-orm';
+import { ensureSchemaBootstrapped } from './bootstrap.ts';
 import { db } from './index.ts';
 import {
   achievements,
@@ -32,6 +33,7 @@ export async function ensureDatabaseSeeded(): Promise<void> {
 
   seedingPromise = (async () => {
     try {
+      await ensureSchemaBootstrapped();
       // 1. Seed strictly the two accounts: idriss & imane (no public registration)
       const existingUsers = await db.select().from(users);
       const existingUsernames = new Set(existingUsers.map((u) => u.username));
